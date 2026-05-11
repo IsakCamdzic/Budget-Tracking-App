@@ -1,0 +1,79 @@
+#include "dbmanager.h"
+#include <QSqlDatabase>
+#include <QSqlQuery>
+#include <QSqlError>
+#include <QSqlRecord>
+#include <QDebug>
+#include <QString>
+
+
+dbManager::dbManager(const QString &dbPath): m_dbPath(dbPath), m_isOpen(false) {
+    m_database = QSqlDatabase::addDatabase("QSQLITE");
+    m_database.setDatabaseName(m_dbPath);
+}
+
+dbManager::~dbManager()
+{
+    if(m_isOpen && m_database.isOpen()){
+        m_database.close();
+    }
+}
+
+bool dbManager::initialize()
+{
+    if(!openDatabase()){
+        return false;
+    }
+
+    if(!createTables()){
+        return false;
+    }
+
+    return true;
+}
+
+bool dbManager::openDatabase(){
+    if(m_isOpen) return true;
+
+    if(!m_database.open()){
+        qWarning() << "Ne mogu otvoriti bazu: " << m_database.lastError().text();
+        return false;
+    }
+    return true;
+}
+
+bool dbManager::createTables(){
+    QSqlQuery query;
+
+    // 1. Tabela kategorija
+    QString createCategoryTable =
+        "CREATE TABLE IF NOT EXISTS kategorija ("
+        "id_kategorije INTEGER PRIMARY KEY AUTOINCREMENT, "
+        "naziv TEXT NOT NULL"
+        ")";
+
+    if (!query.exec(createCategoryTable)) {
+        qWarning() << "Ne mogu kreirati tabelu kategorija:" << query.lastError().text();
+        return false;
+    }
+
+    // 2. Tabela transakcija
+    QString createTransactionTable =
+        "CREATE TABLE IF NOT EXISTS transakcija ("
+        "id_transakcije INTEGER PRIMARY KEY AUTOINCREMENT, "
+        "opis TEXT, "
+        "iznos REAL NOT NULL, "
+        "tip TEXT NOT NULL, "
+        "datum TEXT NOT NULL, "
+        "id_kategorije INTEGER, "
+        "FOREIGN KEY (id_kategorije) REFERENCES kategorija (id_kategorije)"
+        ")";
+
+    if (!query.exec(createTransactionTable)) {
+        qWarning() << "Ne mogu kreirati tabelu transakcija:" << query.lastError().text();
+        return false;
+    }
+
+    qDebug() << "Tabele uspješno kreirane (ili već postoje)";
+    return true;
+}
