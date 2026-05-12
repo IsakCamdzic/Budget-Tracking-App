@@ -19,6 +19,7 @@ public:
     bool initialize(); //Otvara bazu i kreira tabele
 
     bool isOpen() const {return m_isOpen;}
+    bool addTransaction(const Transakcija& t);
 
 private:
     QSqlDatabase m_database;
@@ -27,7 +28,7 @@ private:
 
     bool openDatabase();
     bool createTables();
-    bool addTransaction(const Transakcija& t);
+    QString tipToString(Transakcija::Tip tip) const;
 };
 
 #endif // DBMANAGER_H

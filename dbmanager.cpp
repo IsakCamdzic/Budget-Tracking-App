@@ -97,10 +97,33 @@ QString dbManager::tipToString(Transakcija::Tip tip) const
 
 bool dbManager::addTransaction(const Transakcija &t)
 {
+    if(!m_isOpen){
+        qWarning() << "Baza nije otvorena";
+        return false;
+    }
+
     if(!t.isValid()){
         qWarning() << "Nevalidna transakcija: " << t.validationErrors().join(", ");
         return false;
     }
 
+    QSqlQuery query;
+
+    query.prepare("INSERT INTO transakcija (iznos, tip, datum, opis, id_kategorije) "
+                  "VALUES (:iznos, :tip, :datum, :opis, :id_kategorije)");
+
+    query.bindValue(":iznos", t.getIznos());
+    query.bindValue(":tip", tipToString(t.getTip()));
+    query.bindValue(":datum", t.getDatum().toString(Qt::ISODate));
+    query.bindValue(":opis", t.getOpis());
+    query.bindValue(":id_kategorije", t.getIdKategorije());
+
+    if(!query.exec()){
+        qDebug() << "Ne mogu dodati transakciju: "<< query.lastError().text();
+        return false;
+    }
+
+    qDebug() << "Transakcija uspjesno dodata! ID: " query.lastInsertId().toInt();
+    return true;
 }
 
