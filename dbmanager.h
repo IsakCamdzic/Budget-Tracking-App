@@ -5,6 +5,7 @@
 #include <QSqlError>
 #include <QSqlRecord>
 #include <QDebug>
+#include "transakcija.h"
 
 class dbManager
 {
@@ -25,8 +26,8 @@ private:
     bool m_isOpen;
 
     bool openDatabase();
-    bool closeDatabase();
     bool createTables();
+    bool addTransaction(const Transakcija& t);
 };
 
 #endif // DBMANAGER_H

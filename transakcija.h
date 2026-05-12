@@ -29,8 +29,8 @@ public:
     int getIdKategorije() const {return m_id_kategorije;}
 
     //VALIDACIJA UNOSA
-    bool isValid();
-
+    bool isValid() const;
+    QStringList validationErrors() const;
 };
 
 #endif // TRANSAKCIJA_H

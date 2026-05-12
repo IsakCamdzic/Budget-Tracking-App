@@ -5,6 +5,7 @@
 #include <QSqlRecord>
 #include <QDebug>
 #include <QString>
+#include "transakcija.h"
 
 
 dbManager::dbManager(const QString &dbPath): m_dbPath(dbPath), m_isOpen(false) {
@@ -42,6 +43,7 @@ bool dbManager::openDatabase(){
     return true;
 }
 
+
 bool dbManager::createTables(){
     QSqlQuery query;
 
@@ -77,3 +79,28 @@ bool dbManager::createTables(){
     qDebug() << "Tabele uspješno kreirane (ili već postoje)";
     return true;
 }
+
+QString dbManager::tipToString(Transakcija::Tip tip) const
+{
+    switch (tip) {
+    case Transakcija::Tip::Prihod:
+        return "Prihod";
+        break;
+    case Transakcija::Tip::Rashod:
+        return "Rashod";
+        break;
+    default:
+        return "Nepoznato";
+        break;
+    }
+}
+
+bool dbManager::addTransaction(const Transakcija &t)
+{
+    if(!t.isValid()){
+        qWarning() << "Nevalidna transakcija: " << t.validationErrors().join(", ");
+        return false;
+    }
+
+}
+

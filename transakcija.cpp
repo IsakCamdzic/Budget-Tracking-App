@@ -7,7 +7,7 @@ Transakcija::Transakcija(int& id, QString& opis, double& iznos, Tip& tip, QDate&
 
 }
 
-bool Transakcija::isValid()
+bool Transakcija::isValid() const
 {
     //Validacija iznosa
     if(m_iznos <= 0.0)
@@ -31,7 +31,7 @@ bool Transakcija::isValid()
     return true;
 }
 
-QStringList Transakcija::validationErrors()
+QStringList Transakcija::validationErrors() const
 {
     QStringList errors;
 
