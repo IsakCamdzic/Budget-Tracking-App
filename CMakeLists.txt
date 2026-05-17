@@ -25,6 +25,7 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         ${PROJECT_SOURCES}
         dbmanager.h dbmanager.cpp
         transakcija.h transakcija.cpp
+        transactionmodel.h transactionmodel.cpp
 
 
     )

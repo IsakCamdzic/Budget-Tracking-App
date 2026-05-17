@@ -137,3 +137,41 @@ bool dbManager::addTransaction(const Transakcija &t)
     return true;
 }
 
+QList<Transakcija> dbManager::getTransactions(int mjesec, int godina)
+{
+    QList<Transakcija> listaTransakcija;
+    if(!m_isOpen){
+        qWarning() << "Baza nije otvorena!";
+        return QList<Transakcija>(); // prazna lista = greška ili nema podataka
+    }
+
+    QSqlQuery query;
+
+    query.prepare("SELECT id_transakcije, opis, iznos, tip, datum, id_kategorije FROM transakcija "
+                  "WHERE strftime('%m', datum) = :mjesec "
+                  "AND strftime('%Y', datum) = :godina; ");
+    query.bindValue(":mjesec", QString::number(mjesec).rightJustified(2, '0'));
+    query.bindValue(":godina", QString::number(godina));
+
+    if(!query.exec()){
+        qDebug() << "Ne mogu dohvatit transakcije: "<<query.lastError().text();
+        return QList<Transakcija>(); // prazna lista = greška ili nema podataka
+    }
+
+    while(query.next()){
+        int id = query.value("id_transakcije").toInt();
+        QString opis = query.value("opis").toString();
+        double iznos = query.value("iznos").toDouble();
+        QDate datum = query.value("datum").toDate();
+        int id_kategorije = query.value("id_kategorije").toInt();
+        QString tipStr = query.value("tip").toString();
+        Transakcija::Tip tip = Transakcija::getTipFromString(tipStr);
+
+        Transakcija t(id,opis,iznos,tip,datum,id_kategorije);
+        listaTransakcija.append(t);
+    }
+
+
+    return listaTransakcija;
+}
+

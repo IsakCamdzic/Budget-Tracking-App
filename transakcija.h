@@ -29,9 +29,13 @@ public:
     const QString& getOpis() const {return m_opis;}
     int getIdKategorije() const {return m_id_kategorije;}
 
+
     //VALIDACIJA UNOSA
     bool isValid() const;
     QStringList validationErrors() const;
+
+    //tipToString funkcija
+    static Tip getTipFromString(const QString& tipString);
 };
 
 #endif // TRANSAKCIJA_H
