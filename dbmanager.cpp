@@ -40,6 +40,7 @@ bool dbManager::openDatabase(){
         qWarning() << "Ne mogu otvoriti bazu: " << m_database.lastError().text();
         return false;
     }
+    m_isOpen = true;
     return true;
 }
 
@@ -52,7 +53,16 @@ bool dbManager::createTables(){
         "CREATE TABLE IF NOT EXISTS kategorija ("
         "id_kategorije INTEGER PRIMARY KEY AUTOINCREMENT, "
         "naziv TEXT NOT NULL"
-        ")";
+        ");";
+
+    const QStringList kategorije { "Rezije" , "Hrana" , "Automobil" , "Zabava" , "Obrazovanje" , "Shopping" , "Zdravlje" , "Ljubimac", "Ostalo"};
+
+    for(const QString& kat : kategorije){
+        query.prepare("INSERT OR IGNORE INTO kategorija (naziv) VALUES (?)");
+        query.addBindValue(kat);
+        query.exec();
+    }
+
 
     if (!query.exec(createCategoryTable)) {
         qWarning() << "Ne mogu kreirati tabelu kategorija:" << query.lastError().text();
@@ -123,7 +133,7 @@ bool dbManager::addTransaction(const Transakcija &t)
         return false;
     }
 
-    qDebug() << "Transakcija uspjesno dodata! ID: " query.lastInsertId().toInt();
+    qDebug() << "Transakcija uspjesno dodata! ID: " << query.lastInsertId().toInt();
     return true;
 }
 
