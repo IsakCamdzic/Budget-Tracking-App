@@ -9,19 +9,9 @@
 
 class dbManager
 {
-public:
-    // Konstruktor
-    dbManager(const QString &dbPath);
-
-    //Destruktor
-    ~dbManager();
-
-    bool initialize(); //Otvara bazu i kreira tabele
-
-    bool isOpen() const {return m_isOpen;}
-    bool addTransaction(const Transakcija& t);
-
 private:
+    static dbManager* m_instance;
+    dbManager(const QString &dbPath);
     QSqlDatabase m_database;
     QString m_dbPath;
     bool m_isOpen;
@@ -29,6 +19,16 @@ private:
     bool openDatabase();
     bool createTables();
     QString tipToString(Transakcija::Tip tip) const;
+public:
+    //Destruktor
+    ~dbManager();
+
+    static dbManager* getInstance(const QString &dbPath = "");
+    bool initialize(); //Otvara bazu i kreira tabele
+    bool isOpen() const {return m_isOpen;}
+    bool addTransaction(const Transakcija& t);
+    QList<Transakcija> getTransactions(int mjesec, int godina);
+
 };
 
 #endif // DBMANAGER_H

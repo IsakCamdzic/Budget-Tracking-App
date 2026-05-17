@@ -7,9 +7,9 @@ int main(int argc, char *argv[])
 {
     QApplication a(argc, argv);
 
-    dbManager db("C:/Projekti/OOPprojekat/src/bazaPodataka.db");
+    dbManager* db = dbManager::getInstance("C:/Projekti/OOPprojekat/src/bazaPodataka.db");
 
-    if(!db.initialize()){
+    if(!db->initialize()){
         qCritical() << "Neuspjela inicijalizacija baze!";
         return 1;
     }

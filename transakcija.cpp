@@ -7,14 +7,6 @@ Transakcija::Transakcija(int id,const QString &opis, double iznos, Tip tip,const
 
 }
 
-// Setteri
-void Transakcija::setId(int id) { m_id = id; }
-void Transakcija::setOpis(const QString& opis) { m_opis = opis; }
-void Transakcija::setIznos(double iznos) { m_iznos = iznos; }
-void Transakcija::setTip(Tip tip) { m_tip = tip; }
-void Transakcija::setDatum(const QDate& datum) { m_datum = datum; }
-void Transakcija::setKategorija(int kategorija) { m_id_kategorije = kategorija; }
-
 bool Transakcija::isValid() const
 {
     //Validacija iznosa
@@ -56,7 +48,7 @@ QStringList Transakcija::validationErrors() const
     return errors;
 }
 
-static Transakcija::Tip Transakcija::getTipFromString(const QString &tipString)
+ Transakcija::Tip Transakcija::getTipFromString(const QString &tipString)
 {
     if (tipString == "Prihod") return Tip::Prihod;
     return Tip::Rashod;
