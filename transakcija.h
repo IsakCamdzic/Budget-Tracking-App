@@ -18,7 +18,8 @@ private:
 
 public:
 
-    Transakcija(int& id, QString& opis, double& iznos, Tip& tip, QDate& datum, int& id_kategorije);
+    Transakcija(int id,const QString& opis, double iznos, Tip tip,const QDate& datum, int id_kategorije);
+    Transakcija() : m_id(-1), m_iznos(0.0), m_tip(Tip::Prihod), m_id_kategorije(-1) {}
 
     //GETTERI
     int getId() const {return m_id;}

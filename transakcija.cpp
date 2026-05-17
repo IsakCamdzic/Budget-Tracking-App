@@ -2,7 +2,7 @@
 #include<QString>
 #include<QDate>
 
-Transakcija::Transakcija(int& id, QString& opis, double& iznos, Tip& tip, QDate& datum, int& id_kategorije): m_id(id), m_opis(opis), m_iznos(iznos), m_tip(tip), m_datum(datum), m_id_kategorije(id_kategorije) {
+Transakcija::Transakcija(int id,const QString &opis, double iznos, Tip tip,const QDate &datum, int id_kategorije): m_id(id), m_opis(opis), m_iznos(iznos), m_tip(tip), m_datum(datum), m_id_kategorije(id_kategorije) {
 
 
 }
@@ -23,9 +23,6 @@ bool Transakcija::isValid() const
 
     //Validacija kategorije
     if(m_id_kategorije < 0)
-        return false;
-
-    if(m_tip == Transakcija::Tip::Prihod && m_iznos < 0)
         return false;
 
     return true;
