@@ -1,26 +1,32 @@
 #include "dodajtransakcijudialog.h"
+#include "dbmanager.h"
 #include<QDialog>
 #include<QWidget>
 #include<QLabel>
 #include<QVBoxLayout>
-#include<QPushButton.h>
+#include<QPushButton>
 #include<QFormLayout>
+#include<QMessageBox>
 DodajTransakcijuDialog::DodajTransakcijuDialog(QWidget *parent) : QDialog(parent)
 {
     QVBoxLayout *layout = new QVBoxLayout(this);
     QLabel *naslov = new QLabel("Nova transakcija");
+    layout->addWidget(naslov);
 
     //Dio za tip transakcije
     QHBoxLayout *h_layout = new QHBoxLayout();
     QLabel *tipTransakcije = new QLabel("TIP TRANSAKCIJE");
+    layout->addWidget(tipTransakcije);
     m_tipGrupa = new QButtonGroup();
     QPushButton *prihod = new QPushButton("Prihod");
     QPushButton *rashod = new QPushButton("Rashod");
+    prihod->setCheckable(true);
+    rashod->setCheckable(true);
     h_layout->addWidget(prihod);
     h_layout->addWidget(rashod);
     m_tipGrupa->addButton(prihod);
     m_tipGrupa->addButton(rashod);
-
+    layout->addLayout(h_layout);
 
     m_iznos = new QDoubleSpinBox();
     m_datum = new QDateEdit();
@@ -28,8 +34,52 @@ DodajTransakcijuDialog::DodajTransakcijuDialog(QWidget *parent) : QDialog(parent
     QFormLayout *form = new QFormLayout();
     form->addRow("Iznos (KM):",m_iznos);
     form->addRow("Datum:",m_datum);
+    layout->addLayout(form);
 
     QHBoxLayout *h_layoutKategorija = new QHBoxLayout();
     m_kategorijaGrupa = new QButtonGroup();
+    QList<QString> kategorije = dbManager::getInstance()->getKategorija();
+    for(int i = 0; i < kategorije.size(); i++){
+        QPushButton *btn = new QPushButton(kategorije[i], this);
+        btn->setCheckable(true);
+        m_kategorijaGrupa->addButton(btn, i+1);
+        h_layoutKategorija->addWidget(btn);
+    }
+    layout->addLayout(h_layoutKategorija);
 
+    m_opis = new QTextEdit(this);
+    m_opis->setPlaceholderText("Dodajte opis transakcije");
+    layout->addWidget(m_opis);
+
+    QHBoxLayout *layout_akcija = new QHBoxLayout();
+    p_sacuvaj = new QPushButton("Sacuvaj",this);
+    p_odustani = new QPushButton("Odustani",this);
+    layout_akcija->addWidget(p_sacuvaj);
+    layout_akcija->addWidget(p_odustani);
+    layout->addLayout(layout_akcija);
+    connect(p_odustani, &QPushButton::clicked, this, &QDialog::reject);
+}
+
+void DodajTransakcijuDialog::onSacuvaj(){
+    double iznos = m_iznos->value();
+    QDate datum = m_datum->date();
+    QString opis = m_opis->toPlainText();
+    QPushButton *checkedButton = qobject_cast<QPushButton*>(m_tipGrupa->checkedButton());
+    if(!checkedButton){
+        QMessageBox::warning(this,"Greska", "Molimo odaberite tip transakcije!");
+        return;
+    }
+    QString tipStr = checkedButton->text();
+    Transakcija::Tip tip = Transakcija::getTipFromString(tipStr);
+    QPushButton *checkedKategorija = qobject_cast<QPushButton*>(m_kategorijaGrupa->checkedButton());
+    if(!checkedKategorija){
+        QMessageBox::warning(this, "Greska","Molimo odaberite kategoriju transakcije!");
+        return;
+    }
+    QString nazivKategorije = checkedKategorija->text();
+    int idKategorije = m_kategorijaGrupa->checkedId();
+    Transakcija t(opis,iznos,tip,datum,idKategorije, nazivKategorije);
+    dbManager::getInstance()->addTransaction(t);
+    emit transakcijaDodana();
+    accept();
 }

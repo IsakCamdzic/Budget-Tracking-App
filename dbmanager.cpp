@@ -211,3 +211,24 @@ QString dbManager::getNazivKategorije(int n)
     return rezultat;
 }
 
+QList<QString> dbManager::getKategorija()
+{
+    QList<QString> listaKategorija;
+    if(!m_isOpen){
+        qWarning() << "Baza nije otvorena!";
+        return QList<QString>();
+    }
+    QSqlQuery query;
+
+    query.prepare("SELECT naziv FROM kategorija;");
+    if(!query.exec()){
+        qDebug() << "Greska prilikom dohvata: " <<query.lastError().text();
+        return QList<QString>();
+    }
+    while(query.next()){
+        QString rezultat = query.value("naziv").toString();
+        listaKategorija.append(rezultat);
+    }
+    return listaKategorija;
+}
+
