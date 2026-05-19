@@ -175,3 +175,30 @@ QList<Transakcija> dbManager::getTransactions(int mjesec, int godina)
     return listaTransakcija;
 }
 
+QString dbManager::getNazivKategorije(int n)
+{
+    if(!m_isOpen){
+        qWarning() << "Baza nije otvorena!";
+        return QString();
+    }
+
+    QSqlQuery query;
+
+    query.prepare("SELECT naziv FROM kategorija WHERE id_kategorije = :n");
+    query.bindValue(":n", n);
+
+    if(!query.exec()){
+        qDebug() << "Ne mogu dohvatit naziv kategorije: "<<query.lastError().text();
+        return QString();
+    }
+
+    if(!query.next()){
+        qDebug() << "Kategorija sa ovim ID-om ne postoji: "<< query.lastError().text();
+        return QString();
+    }
+
+    QString rezultat = query.value("naziv").toString();
+
+    return rezultat;
+}
+
