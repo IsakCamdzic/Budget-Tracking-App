@@ -1,0 +1,31 @@
+#ifndef MAINWINDOW_H
+#define MAINWINDOW_H
+
+#include "chartwidget.h"
+#include "dashboardwidget.h"
+#include "mjesecniprikaz.h"
+#include <QMainWindow>
+#include <QStackedWidget>
+#include <QPushButton>
+class MainWindow : public QMainWindow
+{
+    Q_OBJECT
+
+public:
+    explicit MainWindow(QWidget *parent = nullptr);
+    ~MainWindow() override;
+
+private:
+    QStackedWidget *m_stackedWidget;
+
+    //Ekrani
+    DashboardWidget *m_dashboard;
+    MjesecniPrikaz *m_prikaz;
+    ChartWidget *m_chart;
+
+    QPushButton *m_dodajTransakciju;
+    QPushButton *m_mjesecniPrikaz;
+    QPushButton *m_chartPrikaz;
+
+};
+#endif // MAINWINDOW_H
