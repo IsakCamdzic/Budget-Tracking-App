@@ -52,7 +52,7 @@ QVariant TransactionModel::data(const QModelIndex &index, int role) const
         else
             return QColor(0xF43F5E);
     }
-
+    return QVariant();
 }
 
 QVariant TransactionModel::headerData(int section, Qt::Orientation orientation, int role) const

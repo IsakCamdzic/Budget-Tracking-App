@@ -23,10 +23,11 @@ private:
     QPushButton *p_odustani;
 public:
     DodajTransakcijuDialog(QWidget *parent = nullptr);
-    DodajTransakcijuDialog(QButtonGroup *tipGrupa, QButtonGroup *kategorijaGrupa, QDoubleSpinBox *iznos, QDateEdit *datum, QTextEdit *opis, QPushButton *p_sacuvaj, QPushButton *p_odustani, QWidget *parent = nullptr);
 
 signals:
     void transakcijaDodana();
+private slots:
+    void onSacuvaj();
 };
 
 #endif // DODAJTRANSAKCIJUDIALOG_H

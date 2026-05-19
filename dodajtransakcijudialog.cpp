@@ -29,7 +29,10 @@ DodajTransakcijuDialog::DodajTransakcijuDialog(QWidget *parent) : QDialog(parent
     layout->addLayout(h_layout);
 
     m_iznos = new QDoubleSpinBox();
+    m_iznos->setRange(0.001, 999999.99);
     m_datum = new QDateEdit();
+    m_datum->setCalendarPopup(true);
+    m_datum->setDate(QDate::currentDate());
 
     QFormLayout *form = new QFormLayout();
     form->addRow("Iznos (KM):",m_iznos);
@@ -57,6 +60,7 @@ DodajTransakcijuDialog::DodajTransakcijuDialog(QWidget *parent) : QDialog(parent
     layout_akcija->addWidget(p_sacuvaj);
     layout_akcija->addWidget(p_odustani);
     layout->addLayout(layout_akcija);
+    connect(p_sacuvaj, &QPushButton::clicked, this, &DodajTransakcijuDialog::onSacuvaj);
     connect(p_odustani, &QPushButton::clicked, this, &QDialog::reject);
 }
 
@@ -78,8 +82,9 @@ void DodajTransakcijuDialog::onSacuvaj(){
     }
     QString nazivKategorije = checkedKategorija->text();
     int idKategorije = m_kategorijaGrupa->checkedId();
-    Transakcija t(opis,iznos,tip,datum,idKategorije, nazivKategorije);
+    Transakcija t(iznos,datum,opis,tip,idKategorije,nazivKategorije);
     dbManager::getInstance()->addTransaction(t);
     emit transakcijaDodana();
+    QMessageBox::information(this, "Uspješno", "Transakcija je uspješno dodana!");
     accept();
 }

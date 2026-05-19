@@ -1,4 +1,5 @@
 #include "mainwindow.h"
+#include "dodajtransakcijudialog.h"
 #include <QWidget>
 #include<QHBoxLayout>
 #include<QVBoxLayout>
@@ -27,6 +28,8 @@ MainWindow::MainWindow(QWidget *parent)
     m_stackedWidget->addWidget(m_chart);
     h_layout->addWidget(m_stackedWidget);
 
+    connect(p_dodajTransakciju, &QPushButton::clicked, this,[this](){DodajTransakcijuDialog *dialog = new DodajTransakcijuDialog(this);
+                                                                    dialog->exec();});
     connect(p_mjesecniPrikaz, &QPushButton::clicked, this, [this](){ m_stackedWidget->setCurrentIndex(1);});
     connect(p_chartPrikaz, &QPushButton::clicked, this, [this](){ m_stackedWidget->setCurrentIndex(2);});
     setCentralWidget(centralniWidget);
