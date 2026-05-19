@@ -26,6 +26,9 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         dbmanager.h dbmanager.cpp
         transakcija.h transakcija.cpp
         transactionmodel.h transactionmodel.cpp
+        dashboardwidget.h dashboardwidget.cpp
+        mjesecniprikaz.h mjesecniprikaz.cpp
+        chartwidget.h chartwidget.cpp
 
 
     )

@@ -1,14 +1,12 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
+#include "chartwidget.h"
+#include "dashboardwidget.h"
+#include "mjesecniprikaz.h"
 #include <QMainWindow>
-
-QT_BEGIN_NAMESPACE
-namespace Ui {
-class MainWindow;
-}
-QT_END_NAMESPACE
-
+#include <QStackedWidget>
+#include <QPushButton>
 class MainWindow : public QMainWindow
 {
     Q_OBJECT
@@ -18,6 +16,16 @@ public:
     ~MainWindow() override;
 
 private:
-    Ui::MainWindow *ui;
+    QStackedWidget *m_stackedWidget;
+
+    //Ekrani
+    DashboardWidget *m_dashboard;
+    MjesecniPrikaz *m_prikaz;
+    ChartWidget *m_chart;
+
+    QPushButton *m_dodajTransakciju;
+    QPushButton *m_mjesecniPrikaz;
+    QPushButton *m_chartPrikaz;
+
 };
 #endif // MAINWINDOW_H
