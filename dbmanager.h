@@ -28,6 +28,7 @@ public:
     bool isOpen() const {return m_isOpen;}
     bool addTransaction(const Transakcija& t);
     QList<Transakcija> getTransactions(int mjesec, int godina);
+    QString getNazivKategorije(int n);
 
 };
 

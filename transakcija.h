@@ -15,11 +15,12 @@ private:
     QString m_opis;
     Tip m_tip;
     int m_id_kategorije;
+    QString m_nazivKategorije;
 
 public:
 
-    Transakcija(int id,const QString& opis, double iznos, Tip tip,const QDate& datum, int id_kategorije);
-    Transakcija() : m_id(-1), m_iznos(0.0), m_tip(Tip::Prihod), m_id_kategorije(-1) {}
+    Transakcija(int id,const QString& opis, double iznos, Tip tip,const QDate& datum, int id_kategorije, QString naziv_kategorije);
+    Transakcija() : m_id(-1), m_iznos(0.0), m_tip(Tip::Prihod), m_id_kategorije(-1), m_nazivKategorije("Ostalo") {}
 
     //GETTERI
     int getId() const {return m_id;}
@@ -28,7 +29,7 @@ public:
     const Tip& getTip() const {return m_tip;}
     const QString& getOpis() const {return m_opis;}
     int getIdKategorije() const {return m_id_kategorije;}
-
+    QString getNazivKategorije() const {return m_nazivKategorije;}
 
     //VALIDACIJA UNOSA
     bool isValid() const;

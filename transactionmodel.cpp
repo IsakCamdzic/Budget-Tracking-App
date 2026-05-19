@@ -1,6 +1,7 @@
 #include "transactionmodel.h"
 #include "dbmanager.h"
 #include <QDate>
+#include <qcolor.h>
 
 TransactionModel::TransactionModel(QObject *parent) : QAbstractTableModel(parent)
 {
@@ -39,9 +40,17 @@ QVariant TransactionModel::data(const QModelIndex &index, int role) const
         case 1: return QString::number(t.getIznos(), 'f', 2); // 2 decimale
         case 2: return (t.getTip() == Transakcija::Tip::Prihod) ? "Prihod" : "Rashod";
         case 3: return t.getDatum().toString("dd.MM.yyyy");
-        case 4: return t.getIdKategorije();
+        case 4: return t.getNazivKategorije();
         default: return QVariant();
         }
+    }
+
+    if(role == Qt::ForegroundRole && index.column()== 2){
+        if(t.getTip() == Transakcija::Tip::Prihod){
+            return QColor(0x10B981);
+        }
+        else
+            return QColor(0xF43F5E);
     }
 
 }
@@ -60,6 +69,14 @@ QVariant TransactionModel::headerData(int section, Qt::Orientation orientation, 
     }
 
     return QVariant();
+}
+
+void TransactionModel::setMjesec(int mjesec, int godina)
+{
+    m_mjesec = mjesec;
+    m_godina = godina;
+    m_transakcija = dbManager::getInstance()->getTransactions(m_mjesec, m_godina);
+    emit layoutChanged();
 }
 
 

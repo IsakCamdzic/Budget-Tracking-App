@@ -166,8 +166,9 @@ QList<Transakcija> dbManager::getTransactions(int mjesec, int godina)
         int id_kategorije = query.value("id_kategorije").toInt();
         QString tipStr = query.value("tip").toString();
         Transakcija::Tip tip = Transakcija::getTipFromString(tipStr);
+        QString nazivKategorije = dbManager::getNazivKategorije(id_kategorije);
 
-        Transakcija t(id,opis,iznos,tip,datum,id_kategorije);
+        Transakcija t(id,opis,iznos,tip,datum,id_kategorije, nazivKategorije);
         listaTransakcija.append(t);
     }
 
