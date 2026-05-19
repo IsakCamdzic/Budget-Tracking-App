@@ -23,9 +23,9 @@ private:
     MjesecniPrikaz *m_prikaz;
     ChartWidget *m_chart;
 
-    QPushButton *m_dodajTransakciju;
-    QPushButton *m_mjesecniPrikaz;
-    QPushButton *m_chartPrikaz;
+    QPushButton *p_dodajTransakciju;
+    QPushButton *p_mjesecniPrikaz;
+    QPushButton *p_chartPrikaz;
 
 };
 #endif // MAINWINDOW_H

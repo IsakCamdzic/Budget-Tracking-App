@@ -7,7 +7,7 @@
 #include <QString>
 #include "transakcija.h"
 
-
+dbManager* dbManager::m_instance = nullptr;
 dbManager::dbManager(const QString &dbPath): m_dbPath(dbPath), m_isOpen(false) {
     m_database = QSqlDatabase::addDatabase("QSQLITE");
     m_database.setDatabaseName(m_dbPath);
@@ -18,6 +18,14 @@ dbManager::~dbManager()
     if(m_isOpen && m_database.isOpen()){
         m_database.close();
     }
+}
+
+dbManager *dbManager::getInstance(const QString &dbPath)
+{
+    if(m_instance == nullptr) {
+        m_instance = new dbManager(dbPath);
+    }
+    return m_instance;
 }
 
 bool dbManager::initialize()

@@ -1,14 +1,38 @@
 #include "mainwindow.h"
-#include "./ui_mainwindow.h"
-
+#include <QWidget>
+#include<QHBoxLayout>
+#include<QVBoxLayout>
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
-    , ui(new Ui::MainWindow)
 {
-    ui->setupUi(this);
+    QWidget *centralniWidget = new QWidget(this);
+    QHBoxLayout *h_layout = new QHBoxLayout(centralniWidget);
+    QWidget *sidebar = new QWidget(this);
+    QVBoxLayout *v_layout = new QVBoxLayout();
+    p_dodajTransakciju = new QPushButton("Dodaj transakciju", this);
+    p_mjesecniPrikaz = new QPushButton("Mjesečni prikaz", this);
+    p_chartPrikaz = new QPushButton("Grafikon", this);
+    v_layout->addWidget(p_dodajTransakciju);
+    v_layout->addWidget(p_mjesecniPrikaz);
+    v_layout->addWidget(p_chartPrikaz);
+    h_layout->addLayout(v_layout);
+
+    m_dashboard = new DashboardWidget();
+    m_prikaz = new MjesecniPrikaz();
+    m_chart = new ChartWidget();
+
+    m_stackedWidget = new QStackedWidget(this);
+    m_stackedWidget->addWidget(m_dashboard);
+    m_stackedWidget->addWidget(m_prikaz);
+    m_stackedWidget->addWidget(m_chart);
+    h_layout->addWidget(m_stackedWidget);
+
+    connect(p_mjesecniPrikaz, &QPushButton::clicked, this, [this](){ m_stackedWidget->setCurrentIndex(1);});
+    connect(p_chartPrikaz, &QPushButton::clicked, this, [this](){ m_stackedWidget->setCurrentIndex(2);});
+    setCentralWidget(centralniWidget);
 }
 
 MainWindow::~MainWindow()
 {
-    delete ui;
+
 }

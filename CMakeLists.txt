@@ -29,6 +29,7 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         dashboardwidget.h dashboardwidget.cpp
         mjesecniprikaz.h mjesecniprikaz.cpp
         chartwidget.h chartwidget.cpp
+        dodajtransakcijudialog.h dodajtransakcijudialog.cpp
 
 
     )
