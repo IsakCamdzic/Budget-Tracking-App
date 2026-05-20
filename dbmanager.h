@@ -29,7 +29,7 @@ public:
     bool addTransaction(const Transakcija& t);
     QList<Transakcija> getTransactions(int mjesec, int godina);
     QString getNazivKategorije(int n);
-    QList<QString> getKategorija();
+    QList<QString> getKategorija(Transakcija::Tip tip);
     double getMjesecniPrihod(int mjesec, int godina);
     double getMjesecniRashod(int mjesec, int godina);
 };

@@ -28,6 +28,7 @@ signals:
     void transakcijaDodana();
 private slots:
     void onSacuvaj();
+    void onTipPromijenjen(QAbstractButton* button);
 };
 
 #endif // DODAJTRANSAKCIJUDIALOG_H

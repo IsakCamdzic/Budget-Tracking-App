@@ -22,6 +22,7 @@ DodajTransakcijuDialog::DodajTransakcijuDialog(QWidget *parent) : QDialog(parent
     QPushButton *rashod = new QPushButton("Rashod");
     prihod->setCheckable(true);
     rashod->setCheckable(true);
+    prihod->setChecked(true);
     h_layout->addWidget(prihod);
     h_layout->addWidget(rashod);
     m_tipGrupa->addButton(prihod);
@@ -41,11 +42,22 @@ DodajTransakcijuDialog::DodajTransakcijuDialog(QWidget *parent) : QDialog(parent
 
     QHBoxLayout *h_layoutKategorija = new QHBoxLayout();
     m_kategorijaGrupa = new QButtonGroup();
-    QList<QString> kategorije = dbManager::getInstance()->getKategorija();
-    for(int i = 0; i < kategorije.size(); i++){
-        QPushButton *btn = new QPushButton(kategorije[i], this);
+    QList<QString> prihodKategorije = dbManager::getInstance()->getKategorija(Transakcija::Tip::Prihod);
+    for(int i = 0; i < prihodKategorije.size(); i++){
+        QPushButton *btn = new QPushButton(prihodKategorije[i]);
         btn->setCheckable(true);
-        m_kategorijaGrupa->addButton(btn, i+1);
+        btn->setProperty("tip", "Prihod");
+        m_kategorijaGrupa->addButton(btn);
+        h_layoutKategorija->addWidget(btn);
+    }
+
+    QList<QString> rashodKategorije = dbManager::getInstance()->getKategorija(Transakcija::Tip::Rashod);
+    for(int i = 0; i < rashodKategorije.size(); i++){
+        QPushButton *btn = new QPushButton(rashodKategorije[i]);
+        btn->setCheckable(true);
+        btn->setProperty("tip", "Rashod");  // Spremi za koji tip je dugme
+        btn->setVisible(false);  // Sakrij rashod dugmad na početku
+        m_kategorijaGrupa->addButton(btn);
         h_layoutKategorija->addWidget(btn);
     }
     layout->addLayout(h_layoutKategorija);
@@ -60,6 +72,8 @@ DodajTransakcijuDialog::DodajTransakcijuDialog(QWidget *parent) : QDialog(parent
     layout_akcija->addWidget(p_sacuvaj);
     layout_akcija->addWidget(p_odustani);
     layout->addLayout(layout_akcija);
+    connect(m_tipGrupa, QOverload<QAbstractButton*>::of(&QButtonGroup::buttonClicked),
+            this, &DodajTransakcijuDialog::onTipPromijenjen);
     connect(p_sacuvaj, &QPushButton::clicked, this, &DodajTransakcijuDialog::onSacuvaj);
     connect(p_odustani, &QPushButton::clicked, this, &QDialog::reject);
 }
@@ -98,4 +112,20 @@ void DodajTransakcijuDialog::onSacuvaj(){
     emit transakcijaDodana();
     QMessageBox::information(this, "Uspješno", "Transakcija je uspješno dodana!");
     accept();
+}
+
+void DodajTransakcijuDialog::onTipPromijenjen(QAbstractButton* button)
+{
+    QString trenutniTip = button->text();  // "Prihod" ili "Rashod"
+
+    // Samo prikaži/sakrij dugmad prema tipu
+    QList<QAbstractButton*> svaDugmad = m_kategorijaGrupa->buttons();
+    for(QAbstractButton* btn : svaDugmad){
+        btn->setVisible(btn->property("tip").toString() == trenutniTip);
+    }
+
+    // Odčekiraj sva dugmad
+    if(m_kategorijaGrupa->checkedButton()){
+        m_kategorijaGrupa->checkedButton()->setChecked(false);
+    }
 }

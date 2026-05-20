@@ -218,8 +218,9 @@ QString dbManager::getNazivKategorije(int n)
     return rezultat;
 }
 
-QList<QString> dbManager::getKategorija()
+QList<QString> dbManager::getKategorija(Transakcija::Tip tip)
 {
+    QString tipStr = tipToString(tip);
     QList<QString> listaKategorija;
     if(!m_isOpen){
         qWarning() << "Baza nije otvorena!";
@@ -227,7 +228,9 @@ QList<QString> dbManager::getKategorija()
     }
     QSqlQuery query;
 
-    query.prepare("SELECT naziv FROM kategorija;");
+    query.prepare("SELECT naziv FROM kategorija "
+                  "WHERE tip = :tip;");
+    query.bindValue(":tip", tipStr);
     if(!query.exec()){
         qDebug() << "Greska prilikom dohvata: " <<query.lastError().text();
         return QList<QString>();
