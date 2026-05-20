@@ -82,6 +82,17 @@ void DodajTransakcijuDialog::onSacuvaj(){
     }
     QString nazivKategorije = checkedKategorija->text();
     int idKategorije = m_kategorijaGrupa->checkedId();
+    if(tip == Transakcija::Tip::Rashod){
+        double trenutniRashod = dbManager::getInstance()->getMjesecniRashod(datum.month(), datum.year());
+        double trenutniPrihod = dbManager::getInstance()->getMjesecniPrihod(datum.month(), datum.year());
+        if(iznos + trenutniRashod > trenutniPrihod){
+            auto odgovor = QMessageBox::question(this, "Limit prekoracen", "Limit prekoracen. Da li zelite potvrditi transakciju?",
+                                  QMessageBox::Button::Yes,QMessageBox::Button::No);
+            if(odgovor == QMessageBox::No)
+                return;
+        }
+
+    }
     Transakcija t(iznos,datum,opis,tip,idKategorije,nazivKategorije);
     dbManager::getInstance()->addTransaction(t);
     emit transakcijaDodana();
