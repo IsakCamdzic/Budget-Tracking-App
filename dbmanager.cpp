@@ -232,3 +232,57 @@ QList<QString> dbManager::getKategorija()
     return listaKategorija;
 }
 
+double dbManager::getMjesecniPrihod(int mjesec, int godina)
+{
+    if(!m_isOpen){
+        qWarning() << "Baza nije otvorena!";
+        return 0;
+    }
+    QSqlQuery query;
+    query.prepare("SELECT SUM(iznos) FROM transakcija "
+                  "WHERE tip = 'Prihod' "
+                  "AND strftime('%m', datum) = :mjesec "
+                  "AND strftime('%Y', datum) = :godina;");
+    query.bindValue(":mjesec", QString::number(mjesec).rightJustified(2,'0'));
+    query.bindValue(":godina", QString::number(godina));
+
+    if(!query.exec()){
+        qDebug() << "Ne mogu dohvatit sumu: "<<query.lastError().text();
+        return 0;
+    }
+    if(!query.next()){
+        qDebug() << "Nema rezultata za ovaj mjesec/godina";
+        return 0;
+    }
+
+    double sumaPrihoda = query.value(0).toDouble();
+    return sumaPrihoda;
+}
+
+double dbManager::getMjesecniRashod(int mjesec, int godina)
+{
+    if(!m_isOpen){
+        qWarning() << "Baza nije otvorena!";
+        return 0;
+    }
+    QSqlQuery query;
+    query.prepare("SELECT SUM(iznos) FROM transakcija "
+                  "WHERE tip = 'Rashod' "
+                  "AND strftime('%m', datum) = :mjesec "
+                  "AND strftime('%Y', datum) = :godina;");
+    query.bindValue(":mjesec", QString::number(mjesec).rightJustified(2,'0'));
+    query.bindValue(":godina", QString::number(godina));
+
+    if(!query.exec()){
+        qDebug() << "Ne mogu dohvatit sumu: "<<query.lastError().text();
+        return 0;
+    }
+    if(!query.next()){
+        qDebug() << "Nema rezultata za ovaj mjesec/godina";
+        return 0;
+    }
+
+    double sumaRashoda = query.value(0).toDouble();
+    return sumaRashoda;
+}
+
