@@ -9,14 +9,14 @@ MainWindow::MainWindow(QWidget *parent)
     QWidget *centralniWidget = new QWidget(this);
     QHBoxLayout *h_layout = new QHBoxLayout(centralniWidget);
     QWidget *sidebar = new QWidget(this);
-    QVBoxLayout *v_layout = new QVBoxLayout();
+    QVBoxLayout *v_layout = new QVBoxLayout(sidebar);
     p_dodajTransakciju = new QPushButton("Dodaj transakciju", this);
     p_mjesecniPrikaz = new QPushButton("Mjesečni prikaz", this);
     p_chartPrikaz = new QPushButton("Grafikon", this);
     v_layout->addWidget(p_dodajTransakciju);
     v_layout->addWidget(p_mjesecniPrikaz);
     v_layout->addWidget(p_chartPrikaz);
-    h_layout->addLayout(v_layout);
+    h_layout->addWidget(sidebar);
 
     m_dashboard = new DashboardWidget();
     m_prikaz = new MjesecniPrikaz();
@@ -28,8 +28,10 @@ MainWindow::MainWindow(QWidget *parent)
     m_stackedWidget->addWidget(m_chart);
     h_layout->addWidget(m_stackedWidget);
 
-    connect(p_dodajTransakciju, &QPushButton::clicked, this,[this](){DodajTransakcijuDialog *dialog = new DodajTransakcijuDialog(this);
-                                                                    dialog->exec();});
+    connect(p_dodajTransakciju, &QPushButton::clicked, this,[this](){
+            DodajTransakcijuDialog *dialog = new DodajTransakcijuDialog(this);
+            connect(dialog, &DodajTransakcijuDialog::transakcijaDodana, m_prikaz, &MjesecniPrikaz::osvjeziPrikaz);
+            dialog->exec();});
     connect(p_mjesecniPrikaz, &QPushButton::clicked, this, [this](){ m_stackedWidget->setCurrentIndex(1);});
     connect(p_chartPrikaz, &QPushButton::clicked, this, [this](){ m_stackedWidget->setCurrentIndex(2);});
     setCentralWidget(centralniWidget);

@@ -60,7 +60,8 @@ bool dbManager::createTables(){
     QString createCategoryTable =
         "CREATE TABLE IF NOT EXISTS kategorija ("
         "id_kategorije INTEGER PRIMARY KEY AUTOINCREMENT, "
-        "naziv TEXT NOT NULL"
+        "naziv TEXT NOT NULL, "
+        "tip TEXT NOT NULL DEFAULT 'Rashod'"
         ");";
 
     const QStringList kategorije { "Rezije" , "Hrana" , "Automobil" , "Zabava" , "Obrazovanje" , "Shopping" , "Zdravlje" , "Ljubimac", "Ostalo"};
@@ -71,6 +72,12 @@ bool dbManager::createTables(){
         query.exec();
     }
 
+    const QStringList prihodKategorije {"Plata", "Freelance", "Prodaja", "Ostalo"};
+    for(const QString& kat : prihodKategorije){
+        query.prepare("INSERT OR IGNORE INTO kategorija (naziv, tip) VALUES (?, 'Prihod')");
+        query.addBindValue(kat);
+        query.exec();
+    }
 
     if (!query.exec(createCategoryTable)) {
         qWarning() << "Ne mogu kreirati tabelu kategorija:" << query.lastError().text();

@@ -22,7 +22,7 @@ public:
     void osvjeziStanje();
 signals:
 
-private slots:
+public slots:
     void osvjeziPrikaz();
 };
 
