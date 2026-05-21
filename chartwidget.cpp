@@ -11,6 +11,7 @@
 ChartWidget::ChartWidget(QWidget *parent)
     : QWidget{parent}
 {
+    //mora nullptr
     chartView = nullptr;
     QVBoxLayout *glavniLayout = new QVBoxLayout(this);
     filterGodina = new QComboBox();
