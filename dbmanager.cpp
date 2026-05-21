@@ -218,26 +218,27 @@ QString dbManager::getNazivKategorije(int n)
     return rezultat;
 }
 
-QList<QString> dbManager::getKategorija(Transakcija::Tip tip)
+QList<QPair<int, QString>> dbManager::getKategorija(Transakcija::Tip tip)
 {
     QString tipStr = tipToString(tip);
-    QList<QString> listaKategorija;
+    QList<QPair<int, QString>> listaKategorija;
     if(!m_isOpen){
         qWarning() << "Baza nije otvorena!";
-        return QList<QString>();
+        return QList<QPair<int, QString>>();
     }
     QSqlQuery query;
 
-    query.prepare("SELECT naziv FROM kategorija "
+    query.prepare("SELECT id_kategorije, naziv FROM kategorija "
                   "WHERE tip = :tip;");
     query.bindValue(":tip", tipStr);
     if(!query.exec()){
         qDebug() << "Greska prilikom dohvata: " <<query.lastError().text();
-        return QList<QString>();
+        return QList<QPair<int, QString>>();
     }
     while(query.next()){
+        int id_rezultat = query.value("id_kategorije").toInt();
         QString rezultat = query.value("naziv").toString();
-        listaKategorija.append(rezultat);
+        listaKategorija.append(qMakePair(id_rezultat, rezultat));
     }
     return listaKategorija;
 }

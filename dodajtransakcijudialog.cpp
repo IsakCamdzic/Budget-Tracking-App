@@ -42,22 +42,22 @@ DodajTransakcijuDialog::DodajTransakcijuDialog(QWidget *parent) : QDialog(parent
 
     QHBoxLayout *h_layoutKategorija = new QHBoxLayout();
     m_kategorijaGrupa = new QButtonGroup();
-    QList<QString> prihodKategorije = dbManager::getInstance()->getKategorija(Transakcija::Tip::Prihod);
+    QList<QPair<int, QString>> prihodKategorije = dbManager::getInstance()->getKategorija(Transakcija::Tip::Prihod);
     for(int i = 0; i < prihodKategorije.size(); i++){
-        QPushButton *btn = new QPushButton(prihodKategorije[i]);
+        QPushButton *btn = new QPushButton(prihodKategorije[i].second);
         btn->setCheckable(true);
         btn->setProperty("tip", "Prihod");
-        m_kategorijaGrupa->addButton(btn);
+        m_kategorijaGrupa->addButton(btn, prihodKategorije[i].first);
         h_layoutKategorija->addWidget(btn);
     }
 
-    QList<QString> rashodKategorije = dbManager::getInstance()->getKategorija(Transakcija::Tip::Rashod);
+    QList<QPair<int, QString>> rashodKategorije = dbManager::getInstance()->getKategorija(Transakcija::Tip::Rashod);
     for(int i = 0; i < rashodKategorije.size(); i++){
-        QPushButton *btn = new QPushButton(rashodKategorije[i]);
+        QPushButton *btn = new QPushButton(rashodKategorije[i].second);
         btn->setCheckable(true);
         btn->setProperty("tip", "Rashod");  // Spremi za koji tip je dugme
         btn->setVisible(false);  // Sakrij rashod dugmad na početku
-        m_kategorijaGrupa->addButton(btn);
+        m_kategorijaGrupa->addButton(btn, rashodKategorije[i].first);
         h_layoutKategorija->addWidget(btn);
     }
     layout->addLayout(h_layoutKategorija);
