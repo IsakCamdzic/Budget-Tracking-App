@@ -35,10 +35,21 @@ DodajTransakcijuDialog::DodajTransakcijuDialog(QWidget *parent) : QDialog(parent
     m_datum->setCalendarPopup(true);
     m_datum->setDate(QDate::currentDate());
 
-    QFormLayout *form = new QFormLayout();
-    form->addRow("Iznos (KM):",m_iznos);
-    form->addRow("Datum:",m_datum);
-    layout->addLayout(form);
+    QHBoxLayout *iznosDatumLayout = new QHBoxLayout();
+    QVBoxLayout *iznosLayout = new QVBoxLayout();
+    QLabel *iznosLabel = new QLabel("Iznos");
+    iznosLayout->addWidget(iznosLabel);
+    iznosLayout->addWidget(m_iznos);
+    iznosDatumLayout->addLayout(iznosLayout);
+
+    QVBoxLayout *datumLayout = new QVBoxLayout();
+    QLabel *datumLabel = new QLabel("Datum");
+    datumLayout->addWidget(datumLabel);
+    datumLayout->addWidget(m_datum);
+    iznosDatumLayout->addLayout(datumLayout);
+
+
+    layout->addLayout(iznosDatumLayout);
 
     QHBoxLayout *h_layoutKategorija = new QHBoxLayout();
     m_kategorijaGrupa = new QButtonGroup();
@@ -69,8 +80,9 @@ DodajTransakcijuDialog::DodajTransakcijuDialog(QWidget *parent) : QDialog(parent
     QHBoxLayout *layout_akcija = new QHBoxLayout();
     p_sacuvaj = new QPushButton("Sacuvaj",this);
     p_odustani = new QPushButton("Odustani",this);
-    layout_akcija->addWidget(p_sacuvaj);
     layout_akcija->addWidget(p_odustani);
+    layout_akcija->addWidget(p_sacuvaj);
+
     layout->addLayout(layout_akcija);
     connect(m_tipGrupa, QOverload<QAbstractButton*>::of(&QButtonGroup::buttonClicked),
             this, &DodajTransakcijuDialog::onTipPromijenjen);

@@ -32,6 +32,7 @@ public:
     QList<QPair<int, QString>> getKategorija(Transakcija::Tip tip);
     double getMjesecniPrihod(int mjesec, int godina);
     double getMjesecniRashod(int mjesec, int godina);
+    QList<Transakcija> getRecentTransakcija(int limit);
 };
 
 #endif // DBMANAGER_H

@@ -297,3 +297,38 @@ double dbManager::getMjesecniRashod(int mjesec, int godina)
     return sumaRashoda;
 }
 
+QList<Transakcija> dbManager::getRecentTransakcija(int limit)
+{
+    QList<Transakcija> listaNedavnihTransakcija;
+    if(!m_isOpen){
+        qWarning() << "Baza nije otvorena!";
+        return QList<Transakcija>(); // prazna lista = greška ili nema podataka
+    }
+
+    QSqlQuery query;
+
+    query.prepare("SELECT opis, iznos, tip, datum, id_kategorije FROM transakcija "
+                  "ORDER BY datum DESC "
+                  "LIMIT :limit;");
+
+    query.bindValue(":limit", limit);
+
+    if(!query.exec()){
+        qDebug() << "Ne mogu dohvatit transakcije: "<<query.lastError().text();
+        return QList<Transakcija>(); // prazna lista = greška ili nema podataka
+    }
+
+    while (query.next()) {
+        QString opis = query.value("opis").toString();
+        double iznos = query.value("iznos").toDouble();
+        QString tipStr = query.value("tip").toString();
+        Transakcija::Tip tip = Transakcija::getTipFromString(tipStr);
+        QDate datum = query.value("datum").toDate();
+        int id_kategorije = query.value("id_kategorije").toInt();
+        QString nazivKategorije = dbManager::getNazivKategorije(id_kategorije);
+        Transakcija t(iznos,datum,opis,tip,id_kategorije,nazivKategorije);
+        listaNedavnihTransakcija.append(t);
+    }
+    return listaNedavnihTransakcija;
+}
+

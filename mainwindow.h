@@ -27,6 +27,7 @@ private:
     QPushButton *p_dodajTransakciju;
     QPushButton *p_mjesecniPrikaz;
     QPushButton *p_chartPrikaz;
+    QPushButton *p_glavniMeni;
 
     DodajTransakcijuDialog *m_addDialog;
 };

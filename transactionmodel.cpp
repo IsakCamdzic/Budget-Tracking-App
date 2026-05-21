@@ -79,6 +79,12 @@ void TransactionModel::setMjesec(int mjesec, int godina)
     emit layoutChanged();
 }
 
+void TransactionModel::setNedavneTransakcije(QList<Transakcija> transakcije)
+{
+    m_transakcija = transakcije;
+    emit layoutChanged();
+}
+
 
 
 
