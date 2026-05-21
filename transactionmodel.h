@@ -21,6 +21,7 @@ public:
 
     //filter
     void setMjesec(int mjesec, int godina);
+    void setNedavneTransakcije(QList<Transakcija> transakcije);
 };
 
 #endif // TRANSACTIONMODEL_H

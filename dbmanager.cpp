@@ -7,7 +7,7 @@
 #include <QString>
 #include "transakcija.h"
 
-
+dbManager* dbManager::m_instance = nullptr;
 dbManager::dbManager(const QString &dbPath): m_dbPath(dbPath), m_isOpen(false) {
     m_database = QSqlDatabase::addDatabase("QSQLITE");
     m_database.setDatabaseName(m_dbPath);
@@ -18,6 +18,14 @@ dbManager::~dbManager()
     if(m_isOpen && m_database.isOpen()){
         m_database.close();
     }
+}
+
+dbManager *dbManager::getInstance(const QString &dbPath)
+{
+    if(m_instance == nullptr) {
+        m_instance = new dbManager(dbPath);
+    }
+    return m_instance;
 }
 
 bool dbManager::initialize()
@@ -52,7 +60,8 @@ bool dbManager::createTables(){
     QString createCategoryTable =
         "CREATE TABLE IF NOT EXISTS kategorija ("
         "id_kategorije INTEGER PRIMARY KEY AUTOINCREMENT, "
-        "naziv TEXT NOT NULL"
+        "naziv TEXT NOT NULL, "
+        "tip TEXT NOT NULL DEFAULT 'Rashod'"
         ");";
 
     const QStringList kategorije { "Rezije" , "Hrana" , "Automobil" , "Zabava" , "Obrazovanje" , "Shopping" , "Zdravlje" , "Ljubimac", "Ostalo"};
@@ -63,6 +72,12 @@ bool dbManager::createTables(){
         query.exec();
     }
 
+    const QStringList prihodKategorije {"Plata", "Freelance", "Prodaja", "Ostalo"};
+    for(const QString& kat : prihodKategorije){
+        query.prepare("INSERT OR IGNORE INTO kategorija (naziv, tip) VALUES (?, 'Prihod')");
+        query.addBindValue(kat);
+        query.exec();
+    }
 
     if (!query.exec(createCategoryTable)) {
         qWarning() << "Ne mogu kreirati tabelu kategorija:" << query.lastError().text();
@@ -201,5 +216,119 @@ QString dbManager::getNazivKategorije(int n)
     QString rezultat = query.value("naziv").toString();
 
     return rezultat;
+}
+
+QList<QPair<int, QString>> dbManager::getKategorija(Transakcija::Tip tip)
+{
+    QString tipStr = tipToString(tip);
+    QList<QPair<int, QString>> listaKategorija;
+    if(!m_isOpen){
+        qWarning() << "Baza nije otvorena!";
+        return QList<QPair<int, QString>>();
+    }
+    QSqlQuery query;
+
+    query.prepare("SELECT id_kategorije, naziv FROM kategorija "
+                  "WHERE tip = :tip;");
+    query.bindValue(":tip", tipStr);
+    if(!query.exec()){
+        qDebug() << "Greska prilikom dohvata: " <<query.lastError().text();
+        return QList<QPair<int, QString>>();
+    }
+    while(query.next()){
+        int id_rezultat = query.value("id_kategorije").toInt();
+        QString rezultat = query.value("naziv").toString();
+        listaKategorija.append(qMakePair(id_rezultat, rezultat));
+    }
+    return listaKategorija;
+}
+
+double dbManager::getMjesecniPrihod(int mjesec, int godina)
+{
+    if(!m_isOpen){
+        qWarning() << "Baza nije otvorena!";
+        return 0;
+    }
+    QSqlQuery query;
+    query.prepare("SELECT SUM(iznos) FROM transakcija "
+                  "WHERE tip = 'Prihod' "
+                  "AND strftime('%m', datum) = :mjesec "
+                  "AND strftime('%Y', datum) = :godina;");
+    query.bindValue(":mjesec", QString::number(mjesec).rightJustified(2,'0'));
+    query.bindValue(":godina", QString::number(godina));
+
+    if(!query.exec()){
+        qDebug() << "Ne mogu dohvatit sumu: "<<query.lastError().text();
+        return 0;
+    }
+    if(!query.next()){
+        qDebug() << "Nema rezultata za ovaj mjesec/godina";
+        return 0;
+    }
+
+    double sumaPrihoda = query.value(0).toDouble();
+    return sumaPrihoda;
+}
+
+double dbManager::getMjesecniRashod(int mjesec, int godina)
+{
+    if(!m_isOpen){
+        qWarning() << "Baza nije otvorena!";
+        return 0;
+    }
+    QSqlQuery query;
+    query.prepare("SELECT SUM(iznos) FROM transakcija "
+                  "WHERE tip = 'Rashod' "
+                  "AND strftime('%m', datum) = :mjesec "
+                  "AND strftime('%Y', datum) = :godina;");
+    query.bindValue(":mjesec", QString::number(mjesec).rightJustified(2,'0'));
+    query.bindValue(":godina", QString::number(godina));
+
+    if(!query.exec()){
+        qDebug() << "Ne mogu dohvatit sumu: "<<query.lastError().text();
+        return 0;
+    }
+    if(!query.next()){
+        qDebug() << "Nema rezultata za ovaj mjesec/godina";
+        return 0;
+    }
+
+    double sumaRashoda = query.value(0).toDouble();
+    return sumaRashoda;
+}
+
+QList<Transakcija> dbManager::getRecentTransakcija(int limit)
+{
+    QList<Transakcija> listaNedavnihTransakcija;
+    if(!m_isOpen){
+        qWarning() << "Baza nije otvorena!";
+        return QList<Transakcija>(); // prazna lista = greška ili nema podataka
+    }
+
+    QSqlQuery query;
+
+    query.prepare("SELECT opis, iznos, tip, datum, id_kategorije FROM transakcija "
+                  "ORDER BY datum DESC "
+                  "LIMIT :limit;");
+
+    query.bindValue(":limit", limit);
+
+    if(!query.exec()){
+        qDebug() << "Ne mogu dohvatit transakcije: "<<query.lastError().text();
+        return QList<Transakcija>(); // prazna lista = greška ili nema podataka
+    }
+
+    while (query.next()) {
+        QString opis = query.value("opis").toString();
+        double iznos = query.value("iznos").toDouble();
+        QString tipStr = query.value("tip").toString();
+        Transakcija::Tip tip = Transakcija::getTipFromString(tipStr);
+        QDate datum = query.value("datum").toDate();
+        int id_kategorije = query.value("id_kategorije").toInt();
+        QString nazivKategorije = dbManager::getNazivKategorije(id_kategorije);
+        Transakcija t(iznos,datum,opis,tip,id_kategorije,nazivKategorije);
+        listaNedavnihTransakcija.append(t);
+    }
+    return listaNedavnihTransakcija;
 }
 

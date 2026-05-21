@@ -52,7 +52,7 @@ QVariant TransactionModel::data(const QModelIndex &index, int role) const
         else
             return QColor(0xF43F5E);
     }
-
+    return QVariant();
 }
 
 QVariant TransactionModel::headerData(int section, Qt::Orientation orientation, int role) const
@@ -76,6 +76,12 @@ void TransactionModel::setMjesec(int mjesec, int godina)
     m_mjesec = mjesec;
     m_godina = godina;
     m_transakcija = dbManager::getInstance()->getTransactions(m_mjesec, m_godina);
+    emit layoutChanged();
+}
+
+void TransactionModel::setNedavneTransakcije(QList<Transakcija> transakcije)
+{
+    m_transakcija = transakcije;
     emit layoutChanged();
 }
 

@@ -3,6 +3,7 @@
 
 #include "chartwidget.h"
 #include "dashboardwidget.h"
+#include "dodajtransakcijudialog.h"
 #include "mjesecniprikaz.h"
 #include <QMainWindow>
 #include <QStackedWidget>
@@ -23,9 +24,11 @@ private:
     MjesecniPrikaz *m_prikaz;
     ChartWidget *m_chart;
 
-    QPushButton *m_dodajTransakciju;
-    QPushButton *m_mjesecniPrikaz;
-    QPushButton *m_chartPrikaz;
+    QPushButton *p_dodajTransakciju;
+    QPushButton *p_mjesecniPrikaz;
+    QPushButton *p_chartPrikaz;
+    QPushButton *p_glavniMeni;
 
+    DodajTransakcijuDialog *m_addDialog;
 };
 #endif // MAINWINDOW_H

@@ -55,3 +55,11 @@ QStringList Transakcija::validationErrors() const
 
 }
 
+
+Transakcija::Transakcija(double iznos, const QDate &datum, const QString &opis, Transakcija::Tip tip, int id_kategorije, const QString &nazivKategorije) : m_iznos(iznos),
+    m_datum(datum),
+    m_opis(opis),
+    m_tip(tip),
+    m_id_kategorije(id_kategorije),
+    m_nazivKategorije(nazivKategorije)
+{}

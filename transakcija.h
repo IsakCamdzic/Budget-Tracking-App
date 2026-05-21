@@ -21,7 +21,8 @@ public:
 
     Transakcija(int id,const QString& opis, double iznos, Tip tip,const QDate& datum, int id_kategorije, QString naziv_kategorije);
     Transakcija() : m_id(-1), m_iznos(0.0), m_tip(Tip::Prihod), m_id_kategorije(-1), m_nazivKategorije("Ostalo") {}
-
+    Transakcija(const QString& opis, double iznos, Tip tip,const QDate& datum, int id_kategorije, QString naziv_kategorije);
+    Transakcija(double iznos, const QDate &datum, const QString &opis, Tip tip, int id_kategorije, const QString &nazivKategorije);
     //GETTERI
     int getId() const {return m_id;}
     double getIznos() const {return m_iznos;}
