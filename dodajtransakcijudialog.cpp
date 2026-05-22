@@ -112,10 +112,9 @@ void DodajTransakcijuDialog::onSacuvaj(){
         double trenutniRashod = dbManager::getInstance()->getMjesecniRashod(datum.month(), datum.year());
         double trenutniPrihod = dbManager::getInstance()->getMjesecniPrihod(datum.month(), datum.year());
         if(iznos + trenutniRashod > trenutniPrihod){
-            auto odgovor = QMessageBox::question(this, "Limit prekoracen", "Limit prekoracen. Da li zelite potvrditi transakciju?",
-                                  QMessageBox::Button::Yes,QMessageBox::Button::No);
-            if(odgovor == QMessageBox::No)
-                return;
+            QMessageBox::warning(this, "Nedovoljno sredstava",
+                                 "Ne možete unijeti rashod koji premašuje prihode za ovaj mjesec!");
+            return;
         }
 
     }
