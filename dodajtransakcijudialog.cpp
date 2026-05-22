@@ -121,8 +121,20 @@ void DodajTransakcijuDialog::onSacuvaj(){
     Transakcija t(iznos,datum,opis,tip,idKategorije,nazivKategorije);
     dbManager::getInstance()->addTransaction(t);
     emit transakcijaDodana();
+
+    double prihod = dbManager::getInstance()->getMjesecniPrihod(datum.month(), datum.year());
+    double rashod = dbManager::getInstance()->getMjesecniRashod(datum.month(), datum.year());
+    double stanje = prihod - rashod;
+    if(stanje <= 200.0){
+        QMessageBox::warning(this, "Upozorenje",
+                             QString("Pažnja! Ostalo vam je samo %1 KM za ovaj mjesec.")
+                                 .arg(stanje, 0, 'f', 2));
+    }
+
     QMessageBox::information(this, "Uspješno", "Transakcija je uspješno dodana!");
     accept();
+
+
 }
 
 void DodajTransakcijuDialog::onTipPromijenjen(QAbstractButton* button)
