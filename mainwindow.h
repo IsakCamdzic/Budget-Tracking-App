@@ -5,6 +5,7 @@
 #include "dashboardwidget.h"
 #include "dodajtransakcijudialog.h"
 #include "mjesecniprikaz.h"
+#include "chartkategorija.h"
 #include <QMainWindow>
 #include <QStackedWidget>
 #include <QPushButton>
@@ -23,7 +24,7 @@ private:
     DashboardWidget *m_dashboard;
     MjesecniPrikaz *m_prikaz;
     ChartWidget *m_chart;
-    // ChartKategorijaWidget *m_chartKategorija;
+    ChartKategorija *m_chartKategorija;
 
     QPushButton *p_dodajTransakciju;
     QPushButton *p_mjesecniPrikaz;

@@ -332,3 +332,37 @@ QList<Transakcija> dbManager::getRecentTransakcija(int limit)
     return listaNedavnihTransakcija;
 }
 
+QList<QPair<QString, double>> dbManager::getRashodPoKategoriji(int mjesec, int godina)
+{
+    QList<QPair<QString, double>> rashodKategorija;
+    QList<Transakcija> listaNedavnihTransakcija;
+    if(!m_isOpen){
+        qWarning() << "Baza nije otvorena!";
+        return QList<QPair<QString, double>>();
+    }
+
+    QSqlQuery query;
+    query.prepare(" SELECT k.naziv, sum(iznos) "
+                  "FROM transakcija t "
+                  "JOIN kategorija k ON t.id_kategorije = k.id_kategorije "
+                  "WHERE strftime('%m', datum) = :mjesec "
+                  "AND strftime('%Y', datum) = :godina "
+                  "AND t.tip = 'Rashod' "
+                  "GROUP BY k.naziv;");
+
+    query.bindValue(":mjesec", QString::number(mjesec).rightJustified(2,'0'));
+    query.bindValue(":godina", QString::number(godina));
+
+    if(!query.exec()){
+        qDebug() << "Greska prilikom dohvata: " <<query.lastError().text();
+        return QList<QPair<QString, double>>();
+    }
+
+    while(query.next()){
+        QString kategorija = query.value(0).toString();
+        double iznos = query.value(1).toDouble();
+        rashodKategorija.append(qMakePair(kategorija,iznos));
+    }
+    return rashodKategorija;
+}
+
