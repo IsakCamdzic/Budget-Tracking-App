@@ -29,6 +29,7 @@ MjesecniPrikaz::MjesecniPrikaz(QWidget *parent)
     m_model = new TransactionModel(this);
     m_tabela = new QTableView(this);
     m_tabela->setModel(m_model);
+    m_tabela->hideColumn(0);
     glavniLayout->addWidget(m_tabela);
 
     QHBoxLayout *layoutStanja = new QHBoxLayout();

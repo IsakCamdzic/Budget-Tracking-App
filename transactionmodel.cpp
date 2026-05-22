@@ -16,7 +16,7 @@ int TransactionModel::rowCount(const QModelIndex &parent) const
 
 int TransactionModel::columnCount(const QModelIndex &parent) const
 {
-    return 5;
+    return 6;
 }
 
 QVariant TransactionModel::data(const QModelIndex &index, int role) const
@@ -36,16 +36,17 @@ QVariant TransactionModel::data(const QModelIndex &index, int role) const
     if (role == Qt::DisplayRole) {
         // Šta se prikazuje u kojoj koloni
         switch (col) {
-        case 0: return t.getOpis();
-        case 1: return QString::number(t.getIznos(), 'f', 2); // 2 decimale
-        case 2: return (t.getTip() == Transakcija::Tip::Prihod) ? "Prihod" : "Rashod";
-        case 3: return t.getDatum().toString("dd.MM.yyyy");
-        case 4: return t.getNazivKategorije();
+        case 0: return t.getId();
+        case 1: return t.getOpis();
+        case 2: return QString::number(t.getIznos(), 'f', 2); // 2 decimale
+        case 3: return (t.getTip() == Transakcija::Tip::Prihod) ? "Prihod" : "Rashod";
+        case 4: return t.getDatum().toString("dd.MM.yyyy");
+        case 5: return t.getNazivKategorije();
         default: return QVariant();
         }
     }
 
-    if(role == Qt::ForegroundRole && index.column()== 2){
+    if(role == Qt::ForegroundRole && index.column()== 3){
         if(t.getTip() == Transakcija::Tip::Prihod){
             return QColor(0x10B981);
         }
@@ -59,11 +60,12 @@ QVariant TransactionModel::headerData(int section, Qt::Orientation orientation, 
 {
     if (orientation == Qt::Horizontal && role == Qt::DisplayRole) {
         switch (section) {
-        case 0: return "Opis";
-        case 1: return "Iznos";
-        case 2: return "Tip";
-        case 3: return "Datum";
-        case 4: return "Kategorija";
+        case 0: return "ID";
+        case 1: return "Opis";
+        case 2: return "Iznos";
+        case 3: return "Tip";
+        case 4: return "Datum";
+        case 5: return "Kategorija";
         default: return QVariant();
         }
     }

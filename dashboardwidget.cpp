@@ -44,9 +44,11 @@ DashboardWidget::DashboardWidget(QWidget *parent)
 
     glavniLayout->addLayout(kartice);
 
-    model = new TransactionModel();
+    model = new TransactionModel(this);
+
     nedavneTransakcije = new QTableView();
     nedavneTransakcije->setModel(model);
+    nedavneTransakcije->hideColumn(0);
     glavniLayout->addWidget(nedavneTransakcije);
     osvjeziPrikaz();
 }

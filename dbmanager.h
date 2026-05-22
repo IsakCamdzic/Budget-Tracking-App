@@ -34,6 +34,7 @@ public:
     double getMjesecniRashod(int mjesec, int godina);
     QList<Transakcija> getRecentTransakcija(int limit);
     QList<QPair<QString, double>> getRashodPoKategoriji(int mjesec, int godina);
+    bool deleteTransaction(int n);
 };
 
 #endif // DBMANAGER_H

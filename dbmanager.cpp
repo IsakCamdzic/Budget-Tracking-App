@@ -366,3 +366,41 @@ QList<QPair<QString, double>> dbManager::getRashodPoKategoriji(int mjesec, int g
     return rashodKategorija;
 }
 
+bool dbManager::deleteTransaction(int id)
+{
+    if(!m_isOpen){
+        qWarning() << "Baza nije otvorena!";
+        return false;
+    }
+
+    // Provjeri da li transakcija uopšte postoji prije brisanja
+    QSqlQuery checkQuery;
+    checkQuery.prepare("SELECT COUNT(*) FROM transakcija WHERE id_transakcije = :id");
+    checkQuery.bindValue(":id", id);
+
+    if(!checkQuery.exec() || !checkQuery.next()){
+        qDebug() << "Greska pri provjeri postojanja transakcije";
+        return false;
+    }
+
+    if(checkQuery.value(0).toInt() == 0){
+        qDebug() << "Transakcija sa ID" << id << "ne postoji u bazi";
+        return false;  // Ne postoji, nema šta brisati
+    }
+
+    // Sada briši
+    QSqlQuery query;
+    query.prepare("DELETE FROM transakcija WHERE id_transakcije = :id");
+    query.bindValue(":id", id);
+
+    if(!query.exec()){
+        qDebug() << "Greska prilikom brisanja transakcije" << id << ":" << query.lastError().text();
+        return false;
+    }
+
+    // Opciono: provjeri koliko je redova obrisano
+    int rowsAffected = query.numRowsAffected();  // SQLite: vraća broj obrisanih redova
+    qDebug() << "Uspjesno obrisano" << rowsAffected << "transakcija";
+
+    return true;
+}
