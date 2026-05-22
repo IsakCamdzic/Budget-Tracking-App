@@ -24,6 +24,7 @@ signals:
 
 public slots:
     void osvjeziPrikaz();
+    void onTableRightClick(const QPoint &pos);
 };
 
 #endif // MJESECNIPRIKAZ_H

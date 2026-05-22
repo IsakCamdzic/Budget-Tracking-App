@@ -1,6 +1,8 @@
 #include "mjesecniprikaz.h"
 #include<QVBoxLayout>
 #include<QHBoxLayout>
+#include<QMessageBox>
+#include<QLabel>
 #include "dbmanager.h"
 
 MjesecniPrikaz::MjesecniPrikaz(QWidget *parent)
@@ -9,6 +11,8 @@ MjesecniPrikaz::MjesecniPrikaz(QWidget *parent)
     QVBoxLayout *glavniLayout = new QVBoxLayout(this);
     QHBoxLayout *filterLayout = new QHBoxLayout();
 
+    QLabel *hintZaBrisanje = new QLabel("TIP: Desni klik na red brise transakciju.");
+    glavniLayout->addWidget(hintZaBrisanje);
     m_mjesecFilter = new QComboBox();
     QStringList mjeseci = {"Januar", "Februar", "Mart", "April", "Maj", "Juni",
                            "Juli", "August", "Septembar", "Oktobar", "Novembar", "Decembar"};
@@ -30,6 +34,9 @@ MjesecniPrikaz::MjesecniPrikaz(QWidget *parent)
     m_tabela = new QTableView(this);
     m_tabela->setModel(m_model);
     m_tabela->hideColumn(0);
+    m_tabela->setContextMenuPolicy(Qt::CustomContextMenu);
+    connect(m_tabela, &QTableView::customContextMenuRequested,
+            this, &MjesecniPrikaz::onTableRightClick);
     glavniLayout->addWidget(m_tabela);
 
     QHBoxLayout *layoutStanja = new QHBoxLayout();
@@ -63,4 +70,28 @@ void MjesecniPrikaz::osvjeziPrikaz()
     int godina = m_godinaFilter->currentData().toInt();
     m_model->setMjesec(mjesec,godina);
     osvjeziStanje();
+}
+
+void MjesecniPrikaz::onTableRightClick(const QPoint &pos)
+{
+    QModelIndex index = m_tabela->indexAt(pos);
+    if(!index.isValid()) return;
+
+    int row = index.row();
+    int transactionId = m_model->data(m_model->index(row, 0)).toInt();
+
+    QMessageBox::StandardButton reply = QMessageBox::question(
+        this,
+        "Potvrda brisanja",
+        "Da li ste sigurni da želite obrisati ovu transakciju?",
+        QMessageBox::Yes | QMessageBox::No
+        );
+
+    if(reply == QMessageBox::Yes) {
+        if(dbManager::getInstance()->deleteTransaction(transactionId)) {
+            osvjeziPrikaz();  // Osvježi tabelu i stanje
+        } else {
+            QMessageBox::warning(this, "Greška", "Nije moguće obrisati transakciju!");
+        }
+    }
 }
