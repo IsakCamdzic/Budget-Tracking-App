@@ -30,6 +30,7 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         mjesecniprikaz.h mjesecniprikaz.cpp
         chartwidget.h chartwidget.cpp
         dodajtransakcijudialog.h dodajtransakcijudialog.cpp
+        chartkategorija.h chartkategorija.cpp
 
 
     )
