@@ -45,7 +45,6 @@ ChartKategorija::ChartKategorija(QWidget *parent)
 
 void ChartKategorija::napraviGrafikon(int mjesec, int godina)
 {
-
     QMap<QString, QColor> boje = {
         {"Rezije", QColor(0x00E5A3)},
         {"Hrana", QColor(0xFFD23F)},
@@ -58,14 +57,19 @@ void ChartKategorija::napraviGrafikon(int mjesec, int godina)
         {"Ostalo", QColor(0xBDBDBD)}
     };
 
-    if(grafikKategorijeLayout->count() > 1){
-        QLayoutItem *item = grafikKategorijeLayout->takeAt(1);
-        delete item->widget();
+    QLayoutItem *item;
+    while((item = grafikKategorijeLayout->takeAt(0)) != nullptr) {
+        if(item->widget()) {
+            delete item->widget();
+        }
         delete item;
     }
+
     QPieSeries *series = new QPieSeries();
     series->setHoleSize(0.5);
-    QList<QPair<QString,double>> podaci = dbManager::getInstance()->getRashodPoKategoriji(mjesec,godina);
+
+    QList<QPair<QString,double>> podaci = dbManager::getInstance()->getRashodPoKategoriji(mjesec, godina);
+
     for(const auto& par : podaci){
         QPieSlice *slice = series->append(par.first, par.second);
         if(boje.contains(par.first)){
@@ -80,17 +84,14 @@ void ChartKategorija::napraviGrafikon(int mjesec, int godina)
     chart->setBackgroundBrush(QBrush(palette().color(QPalette::Window)));
     chart->setTitleBrush(QBrush(Qt::white));
     chart->legend()->hide();
-    if(chartView){
-        grafikKategorijeLayout->removeWidget(chartView);
-        delete chartView;
-    }
+
     chartView = new QChartView(chart);
-    grafikKategorijeLayout->insertWidget(0, chartView);
     chartView->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
     chartView->setMinimumSize(400, 400);
 
     QWidget *kategorije = new QWidget();
-    kategorijaLayout = new QVBoxLayout(kategorije);
+    QVBoxLayout *kategorijaLayout = new QVBoxLayout(kategorije);
+
     QList<QPieSlice*> slices = series->slices();
     for(QPieSlice *slice : slices){
         QHBoxLayout *red = new QHBoxLayout();
@@ -111,9 +112,9 @@ void ChartKategorija::napraviGrafikon(int mjesec, int godina)
 
         kategorijaLayout->addLayout(red);
     }
+
     grafikKategorijeLayout->addWidget(chartView);
     grafikKategorijeLayout->addWidget(kategorije);
-
 }
 
 void ChartKategorija::osvjeziGrafikon()
