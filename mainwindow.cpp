@@ -6,15 +6,38 @@
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
 {
+    setFixedSize(1280, 720);
     QWidget *centralniWidget = new QWidget(this);
     QHBoxLayout *h_layout = new QHBoxLayout(centralniWidget);
     QWidget *sidebar = new QWidget(this);
+    sidebar->setFixedWidth(240);
+    sidebar->setObjectName("sidebar");
     QVBoxLayout *v_layout = new QVBoxLayout(sidebar);
+    v_layout->setSpacing(4);
+    v_layout->setContentsMargins(8, 8, 8, 8);
+    v_layout->setAlignment(Qt::AlignTop);
     p_dodajTransakciju = new QPushButton("Dodaj transakciju", this);
+    p_dodajTransakciju->setObjectName("dodajTransakcijuBtn");
     p_glavniMeni = new QPushButton("Glavni meni", this);
     p_mjesecniPrikaz = new QPushButton("Mjesečni prikaz", this);
     p_chartPrikaz = new QPushButton("Grafikon", this);
     p_chartKategorija = new QPushButton("Potrosnja po kategoriji", this);
+
+    QButtonGroup *sidebarGroup = new QButtonGroup(this);
+    sidebarGroup->setExclusive(true);
+
+    sidebarGroup->addButton(p_glavniMeni);
+    sidebarGroup->addButton(p_mjesecniPrikaz);
+    sidebarGroup->addButton(p_chartPrikaz);
+    sidebarGroup->addButton(p_chartKategorija);
+
+    QList<QPushButton*> sidebarButtons = {p_glavniMeni, p_mjesecniPrikaz, p_chartPrikaz, p_chartKategorija};
+    for (auto btn : sidebarButtons) {
+        btn->setObjectName("SidebarTab");
+        btn->setCheckable(true);
+    }
+    p_glavniMeni->setChecked(true);
+
     v_layout->addWidget(p_dodajTransakciju);
     v_layout->addWidget(p_glavniMeni);
     v_layout->addWidget(p_mjesecniPrikaz);
@@ -41,10 +64,22 @@ MainWindow::MainWindow(QWidget *parent)
                     m_dashboard, &DashboardWidget::osvjeziPrikaz);
             dialog->exec();});
 
-    connect(p_glavniMeni, &QPushButton::clicked, this, [this](){m_stackedWidget->setCurrentIndex(0);});
-    connect(p_mjesecniPrikaz, &QPushButton::clicked, this, [this](){ m_stackedWidget->setCurrentIndex(1);});
-    connect(p_chartPrikaz, &QPushButton::clicked, this, [this](){ m_stackedWidget->setCurrentIndex(2);});
-    connect(p_chartKategorija, &QPushButton::clicked, this, [this](){m_stackedWidget->setCurrentIndex(3);});
+    connect(p_glavniMeni, &QPushButton::clicked, this, [this](){
+        m_stackedWidget->setCurrentIndex(0);
+        p_glavniMeni->setChecked(true);
+    });
+    connect(p_mjesecniPrikaz, &QPushButton::clicked, this, [this](){
+        m_stackedWidget->setCurrentIndex(1);
+        p_mjesecniPrikaz->setChecked(true);
+    });
+    connect(p_chartPrikaz, &QPushButton::clicked, this, [this](){
+        m_stackedWidget->setCurrentIndex(2);
+        p_chartPrikaz->setChecked(true);
+    });
+    connect(p_chartKategorija, &QPushButton::clicked, this, [this](){
+        m_stackedWidget->setCurrentIndex(3);
+        p_chartKategorija->setChecked(true);
+    });
     setCentralWidget(centralniWidget);
 }
 

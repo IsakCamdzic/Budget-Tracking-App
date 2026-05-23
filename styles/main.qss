@@ -1,22 +1,446 @@
-QMainWindow, QWidget {
+/*
+   Fiscal Precision - Qt Style Sheet (QSS)
+   Generated from Dashboard Design ({{DATA:SCREEN:SCREEN_4}})
+   Target: Qt C++ Desktop Application
+*/
+
+/* ==================== GLOBAL ==================== */
+QMainWindow, QDialog, QWidget {
     background-color: #031427;
-    color: #d3e4fe;
-    font-family: Inter;
+    color: #E2E8F0;
+    font-family: "Inter", "Segoe UI", sans-serif;
 }
 
-QPushButton {
-    background-color: #102034;
-    color: #d3e4fe;
-    border: 1px solid #45464d;
+/* ==================== SIDEBAR ==================== */
+QWidget#sidebar {
+    background-color: #0b1c30;
+    border-right: 1px solid #2a3a4f;
+    min-width: 240px;
+}
+
+/* Sekundarna dugmad (Sidebar tabovi) */
+QPushButton#SidebarTab {
+    background-color: transparent;
+    color: #94A3B8;
+    text-align: left;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 0px;
+    font-weight: 500;
+    font-size: 14px;
+    margin: 2px 8px;
+}
+
+QPushButton#SidebarTab:hover {
+    background-color: #1e293b;
+    color: #FFFFFF;
+    border-radius: 8px;
+}
+
+QPushButton#SidebarTab:checked {
+    background-color: #1e293b;
+    color: #00E5A3;
+    border-left: 3px solid #00E5A3;
+    border-radius: 8px;
+}
+/* ==================== DODAJ TRANSAKCIJU DUGME ==================== */
+QPushButton#dodajTransakcijuBtn {
+    background-color: #00E5A3;
+    color: #031427;
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-weight: bold;
+    font-size: 14px;
+    border: none;
+    margin: 8px 8px 24px 8px;
+}
+
+QPushButton#dodajTransakcijuBtn:hover {
+    background-color: #00FFB5;
+}
+
+QPushButton#dodajTransakcijuBtn:pressed {
+    background-color: #00CC91;
+}
+
+/* ==================== KARTICE (Metric Card) ==================== */
+QFrame#MetricCard {
+    background-color: #0b1c30;
+    border: 1px solid #2a3a4f;
+    border-radius: 12px;
+    padding: 16px;
+}
+
+QFrame#MetricCard:hover {
+    background-color: #15283d;
+}
+
+/* Income card specifično */
+QFrame#IncomeCard {
+    background-color: #0b1c30;
+    border: 1px solid #2a3a4f;
+    border-left: 4px solid #00E5A3;
+    border-radius: 12px;
+    padding: 16px;
+}
+
+/* Expense card specifično */
+QFrame#ExpenseCard {
+    background-color: #0b1c30;
+    border: 1px solid #2a3a4f;
+    border-left: 4px solid #EB5757;
+    border-radius: 12px;
+    padding: 16px;
+}
+
+/* Balance card specifično */
+QFrame#BalanceCard {
+    background-color: #0b1c30;
+    border: 1px solid #2a3a4f;
+    border-left: 4px solid #3B82F6;
+    border-radius: 12px;
+    padding: 16px;
+}
+
+/* ==================== TIPOGRAFIJA NA KARTICAMA ==================== */
+QLabel#CardLabel {
+    color: #94A3B8;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+QLabel#IncomeValue {
+    color: #00E5A3;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+QLabel#ExpenseValue {
+    color: #EB5757;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+QLabel#BalanceValue {
+    color: #3B82F6;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* ==================== NASLOVI STRANICE ==================== */
+QLabel#Title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #FFFFFF;
+    letter-spacing: -0.02em;
+}
+
+QLabel#SubTitle {
+    font-size: 14px;
+    color: #94A3B8;
+    margin-top: 4px;
+}
+
+/* ==================== TABELA (Nedavne Transakcije) ==================== */
+QTableWidget, QTableView {
+    background-color: #0b1c30;
+    alternate-background-color: #0d2138;
+    border: 1px solid #2a3a4f;
+    gridline-color: #2a3a4f;
+    border-radius: 12px;
+    color: #E2E8F0;
+    selection-background-color: #1e293b;
+}
+
+QTableWidget::item, QTableView::item {
+    padding: 12px 8px;
+}
+
+QHeaderView::section {
+    background-color: #1e293b;
+    color: #94A3B8;
+    padding: 12px 8px;
+    border: none;
+    font-weight: bold;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+QHeaderView::section:first {
+    border-top-left-radius: 12px;
+}
+
+QHeaderView::section:last {
+    border-top-right-radius: 12px;
+}
+
+/* ==================== TRENUTNO STANJE (footer) ==================== */
+QFrame#BalanceFooter {
+    background-color: #0b1c30;
+    border: 1px solid #2a3a4f;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+QLabel#BalanceFooterLabel {
+    color: #94A3B8;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+QLabel#BalanceFooterAmount {
+    color: #00E5A3;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+/* ==================== INPUT POLJA ==================== */
+QLineEdit, QComboBox, QDateEdit, QDoubleSpinBox {
+    background-color: #000f21;
+    border: 1px solid #2a3a4f;
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: #FFFFFF;
+    font-size: 14px;
+    min-height: 20px;
+}
+
+QLineEdit:focus, QComboBox:focus, QDateEdit:focus, QDoubleSpinBox:focus {
+    border: 1px solid #00E5A3;
+    outline: none;
+}
+
+QComboBox::drop-down {
+    border: none;
+    width: 30px;
+}
+
+QComboBox::down-arrow {
+    image: none;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid #94A3B8;
+    margin-right: 10px;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #000f21;
+    border: 1px solid #2a3a4f;
+    color: #E2E8F0;
+    selection-background-color: #00E5A3;
+    selection-color: #031427;
+}
+
+/* ==================== DIALOG (Dodaj transakciju) ==================== */
+QDialog {
+    background-color: #0b1c30;
+    border: 1px solid #2a3a4f;
+    border-radius: 16px;
+}
+
+QDialog QLabel {
+    color: #E2E8F0;
+    font-size: 13px;
+}
+
+QPushButton#DialogOkBtn {
+    background-color: #00E5A3;
+    color: #031427;
+    border-radius: 8px;
+    padding: 10px 24px;
+    font-weight: bold;
+    border: none;
+}
+
+QPushButton#DialogOkBtn:hover {
+    background-color: #00FFB5;
+}
+
+QPushButton#DialogCancelBtn {
+    background-color: transparent;
+    color: #94A3B8;
+    border: 1px solid #2a3a4f;
+    border-radius: 8px;
+    padding: 10px 24px;
+}
+
+QPushButton#DialogCancelBtn:hover {
+    background-color: #1e293b;
+    color: #FFFFFF;
+}
+
+/* ==================== STATUSNI INDIKATORI ==================== */
+QLabel#IncomeLabel, QLabel#ExpenseLabel {
+    font-weight: bold;
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+QLabel#IncomeLabel {
+    color: #00E5A3;
+    background-color: rgba(0, 229, 163, 0.1);
+    padding: 4px 10px;
     border-radius: 4px;
-    padding: 8px 16px;
 }
 
-QPushButton:hover {
-    background-color: #1b2b3f;
+QLabel#ExpenseLabel {
+    color: #EB5757;
+    background-color: rgba(235, 87, 87, 0.1);
+    padding: 4px 10px;
+    border-radius: 4px;
 }
 
-QPushButton:checked {
-    background-color: #4edea3;
-    color: #003824;
+QLabel#CategoryBadge {
+    background-color: #1e293b;
+    color: #94A3B8;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+/* ==================== SCROLLBAR ==================== */
+QScrollBar:vertical {
+    background-color: #031427;
+    width: 8px;
+    border-radius: 4px;
+}
+
+QScrollBar::handle:vertical {
+    background-color: #2a3a4f;
+    min-height: 30px;
+    border-radius: 4px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background-color: #3a4a5f;
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+
+QScrollBar:horizontal {
+    background-color: #031427;
+    height: 8px;
+    border-radius: 4px;
+}
+
+QScrollBar::handle:horizontal {
+    background-color: #2a3a4f;
+    min-width: 30px;
+    border-radius: 4px;
+}
+
+/* ==================== CHART WIDGET ==================== */
+QChartView {
+    background-color: #0b1c30;
+    border: 1px solid #2a3a4f;
+    border-radius: 12px;
+}
+
+/* ==================== TOOLTIP ==================== */
+QToolTip {
+    background-color: #1e293b;
+    color: #E2E8F0;
+    border: 1px solid #2a3a4f;
+    border-radius: 6px;
+    padding: 6px 10px;
+}
+
+/* ==================== DASHBOARD NASLOVI ==================== */
+QLabel#Title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #FFFFFF;
+    letter-spacing: -0.02em;
+}
+
+QLabel#SubTitle {
+    font-size: 14px;
+    color: #94A3B8;
+    margin-top: 4px;
+}
+
+/* ==================== KARTICE ==================== */
+QFrame#IncomeCard, QFrame#ExpenseCard, QFrame#BalanceCard {
+    background-color: transparent;  /* ILI potpuno izbaci ovu liniju */
+    border: 1px solid #2a3a4f;
+    border-radius: 12px;
+    padding: 16px;
+}
+QFrame#IncomeCard {
+    border-left: 4px solid #00E5A3;
+}
+
+QFrame#ExpenseCard {
+    border-left: 4px solid #EB5757;
+}
+
+QFrame#BalanceCard {
+    border-left: 4px solid #3B82F6;
+}
+
+QLabel#CardLabel {
+    color: #94A3B8;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+QLabel#IncomeValue {
+    color: #00E5A3;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+QLabel#ExpenseValue {
+    color: #EB5757;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+QLabel#BalanceValue {
+    color: #3B82F6;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* ==================== TABELA ==================== */
+QTableView#TransactionTable {
+    background-color: #0b1c30;
+    alternate-background-color: #0d2138;
+    border: 1px solid #2a3a4f;
+    border-radius: 12px;
+    gridline-color: #2a3a4f;
+    color: #E2E8F0;
+    selection-background-color: #1e293b;
+}
+
+QTableView#TransactionTable::item {
+    padding: 12px 8px;
+}
+
+QHeaderView::section {
+    background-color: #1e293b;
+    color: #94A3B8;
+    padding: 12px 8px;
+    border: none;
+    font-weight: bold;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+QHeaderView::section:first {
+    border-top-left-radius: 12px;
+}
+
+QHeaderView::section:last {
+    border-top-right-radius: 12px;
 }

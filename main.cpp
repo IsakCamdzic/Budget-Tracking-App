@@ -1,6 +1,6 @@
 #include "mainwindow.h"
 #include "dbmanager.h"
-
+#include<QFile>
 #include <QApplication>
 
 int main(int argc, char *argv[])
@@ -16,6 +16,13 @@ int main(int argc, char *argv[])
 
     qDebug() << "Baza uspjesno incijaliziarana";
     MainWindow w;
+    QFile styleFile(":/styles/main.qss");
+    if(!styleFile.open(QFile::ReadOnly)){
+        qWarning() << "Ne mogu otvoriti stylesheet!";
+    } else {
+        QString style = styleFile.readAll();
+        a.setStyleSheet(style);
+    }
     w.show();
     return QCoreApplication::exec();
 }

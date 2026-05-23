@@ -7,39 +7,76 @@ DashboardWidget::DashboardWidget(QWidget *parent)
     : QWidget{parent}
 {
     QVBoxLayout *glavniLayout = new QVBoxLayout(this);
+    glavniLayout->setSpacing(20);
+    glavniLayout->setContentsMargins(24, 24, 24, 24);
+
+
     QLabel *title = new QLabel("Dashboard");
+    title->setObjectName("Title");
+
     QLabel *subTitle = new QLabel("Pregled trenutnog finansijskog stanja");
+    subTitle->setObjectName("SubTitle");
     glavniLayout->addWidget(title);
     glavniLayout->addWidget(subTitle);
 
     QHBoxLayout *kartice = new QHBoxLayout();
 
+    //PRIHOD KARTICA
     QFrame *prihodKartica = new QFrame();
+    prihodKartica->setObjectName("IncomeCard");
+    prihodKartica->setFixedHeight(120);
+
     QVBoxLayout *prihodLayout = new QVBoxLayout();
     prihodKartica->setLayout(prihodLayout);
+    prihodLayout->setSpacing(8);
+
     QLabel *mjesecniPrihod = new QLabel("Mjesecni prihod");
+    mjesecniPrihod->setObjectName("CardLabel");
+
     vrijednostPrihoda = new QLabel();
+    vrijednostPrihoda->setObjectName("IncomeValue");
+
     prihodLayout->addWidget(mjesecniPrihod);
     prihodLayout->addWidget(vrijednostPrihoda);
+    prihodLayout->addStretch();
     kartice->addWidget(prihodKartica);
 
-
+    //RASHOD KARTICA
     QFrame *rashodKartica = new QFrame();
+    rashodKartica->setObjectName("ExpenseCard");
+    rashodKartica->setFixedHeight(120);
+
     QVBoxLayout *rashodLayout = new QVBoxLayout();
+    rashodLayout->setSpacing(8);
+
     rashodKartica->setLayout(rashodLayout);
     QLabel *mjesecniRashod = new QLabel("Mjesecni rashod");
+    mjesecniRashod->setObjectName("CardLabel");
+
     vrijednostRashoda = new QLabel();
+    vrijednostRashoda->setObjectName("ExpenseValue");
+
     rashodLayout->addWidget(mjesecniRashod);
     rashodLayout->addWidget(vrijednostRashoda);
+    rashodLayout->addStretch();
     kartice->addWidget(rashodKartica);
 
+    //STANJE KARTICA
     QFrame *stanjeKartica = new QFrame();
+    stanjeKartica->setObjectName("BalanceCard");
+    stanjeKartica->setFixedHeight(120);
+
     QVBoxLayout *stanjeLayout = new QVBoxLayout();
+    stanjeLayout->setSpacing(8);
+
     stanjeKartica->setLayout(stanjeLayout);
     QLabel *mjesecnoStanje = new QLabel("Trenutno stanje");
+    mjesecnoStanje->setObjectName("CardLabel");
     vrijednostStanja = new QLabel();
+    vrijednostStanja->setObjectName("BalanceValue");
     stanjeLayout->addWidget(mjesecnoStanje);
     stanjeLayout->addWidget(vrijednostStanja);
+    stanjeLayout->addStretch();
     kartice->addWidget(stanjeKartica);
 
     glavniLayout->addLayout(kartice);
@@ -49,6 +86,12 @@ DashboardWidget::DashboardWidget(QWidget *parent)
     nedavneTransakcije = new QTableView();
     nedavneTransakcije->setModel(model);
     nedavneTransakcije->hideColumn(0);
+    nedavneTransakcije->setObjectName("TransactionTable");
+    nedavneTransakcije->setAlternatingRowColors(true);
+    nedavneTransakcije->setSelectionBehavior(QAbstractItemView::SelectRows);
+    nedavneTransakcije->setEditTriggers(QAbstractItemView::NoEditTriggers);
+
+
     glavniLayout->addWidget(nedavneTransakcije);
     osvjeziPrikaz();
 }
