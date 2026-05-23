@@ -18,7 +18,7 @@ private:
 
     bool openDatabase();
     bool createTables();
-    QString tipToString(Transakcija::Tip tip) const;
+
 public:
     //Destruktor
     ~dbManager();
@@ -35,6 +35,9 @@ public:
     QList<Transakcija> getRecentTransakcija(int limit);
     QList<QPair<QString, double>> getRashodPoKategoriji(int mjesec, int godina);
     bool deleteTransaction(int n);
+    Transakcija getTransakcijaById(int id);
+    static QString tipToString(Transakcija::Tip tip);
+    bool updateTransaction(const Transakcija& t);
 };
 
 #endif // DBMANAGER_H

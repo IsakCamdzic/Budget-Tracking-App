@@ -7,10 +7,10 @@
 #include<QPushButton>
 #include<QFormLayout>
 #include<QMessageBox>
-DodajTransakcijuDialog::DodajTransakcijuDialog(QWidget *parent) : QDialog(parent)
+DodajTransakcijuDialog::DodajTransakcijuDialog(QWidget *parent, int id) : QDialog(parent), m_id(id)
 {
     QVBoxLayout *layout = new QVBoxLayout(this);
-    QLabel *naslov = new QLabel("Nova transakcija");
+    naslov = new QLabel("Nova transakcija");
     layout->addWidget(naslov);
 
     //Dio za tip transakcije
@@ -88,6 +88,30 @@ DodajTransakcijuDialog::DodajTransakcijuDialog(QWidget *parent) : QDialog(parent
             this, &DodajTransakcijuDialog::onTipPromijenjen);
     connect(p_sacuvaj, &QPushButton::clicked, this, &DodajTransakcijuDialog::onSacuvaj);
     connect(p_odustani, &QPushButton::clicked, this, &QDialog::reject);
+
+
+    if(m_id != -1){
+        naslov->setText("Izmijeni transakciju");
+        setWindowTitle("Izmijeni transakciju");
+        Transakcija t = dbManager::getInstance()->getTransakcijaById(m_id);
+        m_iznos->setValue(t.getIznos());
+        m_datum->setDate(t.getDatum());
+        m_opis->setPlainText(t.getOpis());
+        QString tipStr = dbManager::tipToString(t.getTip());
+        for(QAbstractButton *btn : m_tipGrupa->buttons()){
+            if(btn->text() == tipStr){
+                btn->setChecked(true);
+                break;
+            }
+        }
+        onTipPromijenjen(m_tipGrupa->checkedButton());
+        for(QAbstractButton *btn : m_kategorijaGrupa->buttons()){
+            if(m_kategorijaGrupa->id(btn) == t.getIdKategorije()){
+                btn->setChecked(true);
+                break;
+            }
+        }
+    }
 }
 
 void DodajTransakcijuDialog::onSacuvaj(){
@@ -119,7 +143,12 @@ void DodajTransakcijuDialog::onSacuvaj(){
 
     }
     Transakcija t(iznos,datum,opis,tip,idKategorije,nazivKategorije);
-    dbManager::getInstance()->addTransaction(t);
+    if(m_id == -1){
+        dbManager::getInstance()->addTransaction(t);
+    } else {
+        Transakcija t(m_id, opis, iznos, tip, datum, idKategorije, nazivKategorije);
+        dbManager::getInstance()->updateTransaction(t);
+    }
     emit transakcijaDodana();
 
     double prihod = dbManager::getInstance()->getMjesecniPrihod(datum.month(), datum.year());
@@ -131,7 +160,8 @@ void DodajTransakcijuDialog::onSacuvaj(){
                                  .arg(stanje, 0, 'f', 2));
     }
 
-    QMessageBox::information(this, "Uspješno", "Transakcija je uspješno dodana!");
+    QString poruka = (m_id == -1) ? "Transakcija je uspješno dodana!" : "Transakcija je uspješno izmijenjena!";
+    QMessageBox::information(this, "Uspješno", poruka);
     accept();
 
 

@@ -105,7 +105,7 @@ bool dbManager::createTables(){
     return true;
 }
 
-QString dbManager::tipToString(Transakcija::Tip tip) const
+QString dbManager::tipToString(Transakcija::Tip tip)
 {
     switch (tip) {
     case Transakcija::Tip::Prihod:
@@ -149,6 +149,31 @@ bool dbManager::addTransaction(const Transakcija &t)
     }
 
     qDebug() << "Transakcija uspjesno dodata! ID: " << query.lastInsertId().toInt();
+    return true;
+}
+
+bool dbManager::updateTransaction(const Transakcija &t)
+{
+    if(!m_isOpen){
+        qWarning() << "Baza nije otvorena";
+        return false;
+    }
+    QSqlQuery query;
+    query.prepare("UPDATE transakcija SET opis=:opis, iznos=:iznos, tip=:tip, datum=:datum, id_kategorije=:id_kategorije "
+                  "WHERE id_transakcije=:id;");
+
+    query.bindValue(":opis", t.getOpis());
+    query.bindValue(":iznos", t.getIznos());
+    query.bindValue(":tip", tipToString(t.getTip()));
+    query.bindValue(":datum", t.getDatum().toString(Qt::ISODate));
+    query.bindValue(":id_kategorije", t.getIdKategorije());
+    query.bindValue(":id", t.getId());
+
+    if(!query.exec()){
+        qDebug() << "Ne mogu izmijeniti transakciju: "<< query.lastError().text();
+        return false;
+    }
+    qDebug() << "Transakcija uspjesno izmijenjena! ID: " << query.numRowsAffected();
     return true;
 }
 
@@ -407,5 +432,35 @@ bool dbManager::deleteTransaction(int id)
 
 Transakcija dbManager::getTransakcijaById(int id)
 {
+    if(!m_isOpen){
+        qWarning() << "Baza nije otvorena!";
+        return Transakcija();
+    }
 
+    QSqlQuery query;
+    query.prepare("SELECT id_transakcije, opis, iznos, tip, datum, id_kategorije FROM transakcija "
+                  "WHERE id_transakcije = :id;");
+    query.bindValue(":id", id);
+
+    if(!query.exec()){
+        qDebug() << "Greska prilikom dohvatanja transakcije" << id << ":" << query.lastError().text();
+        return Transakcija();
+    }
+
+    if(!query.next()){
+        qDebug() << "Transakcija sa ID-om" << id << "nije pronađena";
+        return Transakcija();
+    }
+
+    int id_transakcije = query.value(0).toInt();
+    QString opis = query.value(1).toString();
+    double iznos = query.value(2).toDouble();
+    QString tipStr = query.value(3).toString();
+    Transakcija::Tip tip = Transakcija::getTipFromString(tipStr);
+    QDate datum = query.value(4).toDate();
+    int id_kategorije = query.value(5).toInt();
+    QString nazivKategorije = dbManager::getInstance()->getNazivKategorije(id_kategorije);
+    Transakcija t(id_transakcije,opis,iznos,tip,datum,id_kategorije,nazivKategorije);
+
+    return t;
 }

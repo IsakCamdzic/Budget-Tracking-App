@@ -4,6 +4,7 @@
 #include<QMessageBox>
 #include<QLabel>
 #include "dbmanager.h"
+#include "dodajtransakcijudialog.h"
 
 MjesecniPrikaz::MjesecniPrikaz(QWidget *parent)
     : QWidget{parent}
@@ -49,6 +50,7 @@ MjesecniPrikaz::MjesecniPrikaz(QWidget *parent)
     glavniLayout->addLayout(layoutStanja);
     connect(m_mjesecFilter, &QComboBox::currentIndexChanged, this, &MjesecniPrikaz::osvjeziPrikaz);
     connect(m_godinaFilter, &QComboBox::currentIndexChanged, this, &MjesecniPrikaz::osvjeziPrikaz);
+    connect(m_tabela, &QTableView::doubleClicked, this, &MjesecniPrikaz::onDuplikiKlik);
     osvjeziStanje();
 }
 
@@ -94,4 +96,15 @@ void MjesecniPrikaz::onTableRightClick(const QPoint &pos)
             QMessageBox::warning(this, "Greška", "Nije moguće obrisati transakciju!");
         }
     }
+}
+
+void MjesecniPrikaz::onDuplikiKlik(const QModelIndex &index)
+{
+
+    int id = m_model->data(m_model->index(index.row(), 0)).toInt();
+    DodajTransakcijuDialog *dialog = new DodajTransakcijuDialog(this, id);
+    connect(dialog, &DodajTransakcijuDialog::transakcijaDodana,
+        this, &MjesecniPrikaz::osvjeziPrikaz);
+    dialog->exec();
+
 }
