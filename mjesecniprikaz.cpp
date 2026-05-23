@@ -12,8 +12,10 @@ MjesecniPrikaz::MjesecniPrikaz(QWidget *parent)
     QVBoxLayout *glavniLayout = new QVBoxLayout(this);
     QHBoxLayout *filterLayout = new QHBoxLayout();
 
-    QLabel *hintZaBrisanje = new QLabel("TIP: Desni klik na red brise transakciju.");
-    glavniLayout->addWidget(hintZaBrisanje);
+    QLabel *hintZaBrisanjeiIzmjenu = new QLabel("TIP:\nDesni klik na red brise transakciju.\nDupli klik na red omogucava izmjenu transakcije");
+
+    glavniLayout->addWidget(hintZaBrisanjeiIzmjenu);
+
     m_mjesecFilter = new QComboBox();
     QStringList mjeseci = {"Januar", "Februar", "Mart", "April", "Maj", "Juni",
                            "Juli", "August", "Septembar", "Oktobar", "Novembar", "Decembar"};
