@@ -404,3 +404,8 @@ bool dbManager::deleteTransaction(int id)
 
     return true;
 }
+
+Transakcija dbManager::getTransakcijaById(int id)
+{
+
+}
