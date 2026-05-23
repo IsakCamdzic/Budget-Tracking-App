@@ -1,0 +1,22 @@
+QMainWindow, QWidget {
+    background-color: #031427;
+    color: #d3e4fe;
+    font-family: Inter;
+}
+
+QPushButton {
+    background-color: #102034;
+    color: #d3e4fe;
+    border: 1px solid #45464d;
+    border-radius: 4px;
+    padding: 8px 16px;
+}
+
+QPushButton:hover {
+    background-color: #1b2b3f;
+}
+
+QPushButton:checked {
+    background-color: #4edea3;
+    color: #003824;
+}

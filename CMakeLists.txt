@@ -53,6 +53,12 @@ else()
     endif()
 endif()
 
+qt_add_resources(OOPprojekat "resources"
+    PREFIX "/"
+    FILES
+        styles/main.qss
+)
+
 target_link_libraries(OOPprojekat PRIVATE
     Qt${QT_VERSION_MAJOR}::Widgets
     Qt${QT_VERSION_MAJOR}::Core
