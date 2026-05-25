@@ -16,7 +16,7 @@ int main(int argc, char *argv[])
 
     qDebug() << "Baza uspjesno incijaliziarana";
     MainWindow w;
-    QFile styleFile(":/styles/main.qss");
+    QFile styleFile(":/style/main.qss");
     if(!styleFile.open(QFile::ReadOnly)){
         qWarning() << "Ne mogu otvoriti stylesheet!";
     } else {

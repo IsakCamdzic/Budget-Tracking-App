@@ -31,6 +31,7 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         chartwidget.h chartwidget.cpp
         dodajtransakcijudialog.h dodajtransakcijudialog.cpp
         chartkategorija.h chartkategorija.cpp
+        resources.qrc
 
 
 
@@ -53,11 +54,6 @@ else()
     endif()
 endif()
 
-qt_add_resources(OOPprojekat "resources"
-    PREFIX "/"
-    FILES
-        styles/main.qss
-)
 
 target_link_libraries(OOPprojekat PRIVATE
     Qt${QT_VERSION_MAJOR}::Widgets

@@ -27,19 +27,33 @@ DashboardWidget::DashboardWidget(QWidget *parent)
     prihodKartica->setObjectName("IncomeCard");
     prihodKartica->setFixedHeight(120);
 
-    QVBoxLayout *prihodLayout = new QVBoxLayout();
-    prihodKartica->setLayout(prihodLayout);
-    prihodLayout->setSpacing(8);
 
-    QLabel *mjesecniPrihod = new QLabel("Mjesecni prihod");
+    QHBoxLayout *mainCardLayout = new QHBoxLayout(prihodKartica);
+    mainCardLayout->setContentsMargins(16, 16, 16, 16);
+
+    QVBoxLayout *textLayout = new QVBoxLayout();
+    textLayout->setSpacing(4);
+
+    QLabel *mjesecniPrihod = new QLabel("MJESEČNI PRIHOD");
     mjesecniPrihod->setObjectName("CardLabel");
 
     vrijednostPrihoda = new QLabel();
     vrijednostPrihoda->setObjectName("IncomeValue");
 
-    prihodLayout->addWidget(mjesecniPrihod);
-    prihodLayout->addWidget(vrijednostPrihoda);
-    prihodLayout->addStretch();
+    textLayout->addWidget(mjesecniPrihod);
+    textLayout->addWidget(vrijednostPrihoda);
+    textLayout->addStretch();
+
+    QLabel *iconLabel = new QLabel();
+    iconLabel->setObjectName("CardIcon");
+    iconLabel->setFixedSize(48, 48);
+    iconLabel->setPixmap(QPixmap(":/images/income_icon.png").scaled(24, 24, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+
+    // Dodavanje u glavni layout
+    mainCardLayout->addLayout(textLayout);
+    mainCardLayout->addStretch();
+    mainCardLayout->addWidget(iconLabel);
+
     kartice->addWidget(prihodKartica);
 
     //RASHOD KARTICA

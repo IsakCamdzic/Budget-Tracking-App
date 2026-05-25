@@ -69,6 +69,12 @@ QFrame#MetricCard:hover {
     background-color: #15283d;
 }
 
+QLabel#CardIcon {
+    background-repeat: no-repeat;
+    background-position: center;
+    border: none;
+}
+
 /* Income card specifično */
 QFrame#IncomeCard {
     background-color: #0b1c30;
@@ -76,6 +82,9 @@ QFrame#IncomeCard {
     border-left: 4px solid #00E5A3;
     border-radius: 12px;
     padding: 16px;
+}
+#IncomeCard #CardIcon {
+    image: url(:/images/income_icon.png);
 }
 
 /* Expense card specifično */
@@ -110,6 +119,9 @@ QLabel#IncomeValue {
     font-size: 28px;
     font-weight: bold;
 }
+#IncomeCard #CardIcon {
+    image: url(://images/income_icon_emerald_svg_1.png);
+}
 
 QLabel#ExpenseValue {
     color: #EB5757;
@@ -121,6 +133,12 @@ QLabel#BalanceValue {
     color: #3B82F6;
     font-size: 28px;
     font-weight: bold;
+}
+
+QLabel#CardIcon {
+    background-repeat: no-repeat;
+    background-position: center;
+    border: none;
 }
 
 /* ==================== NASLOVI STRANICE ==================== */

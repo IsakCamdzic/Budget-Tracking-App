@@ -1,0 +1,10 @@
+<RCC>
+    <qresource prefix="/style">
+        <file>main.qss</file>
+    </qresource>
+    <qresource prefix="/images">
+        <file>income_icon.png</file>
+        <file>balance_icon.png</file>
+        <file>expense_icon.png</file>
+    </qresource>
+</RCC>
