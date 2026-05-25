@@ -2,6 +2,7 @@
 #include<QVBoxLayout>
 #include<QHBoxLayout>
 #include<QFrame>
+#include<QHeaderView>
 #include"dbmanager.h"
 DashboardWidget::DashboardWidget(QWidget *parent)
     : QWidget{parent}
@@ -90,6 +91,8 @@ DashboardWidget::DashboardWidget(QWidget *parent)
     nedavneTransakcije->setAlternatingRowColors(true);
     nedavneTransakcije->setSelectionBehavior(QAbstractItemView::SelectRows);
     nedavneTransakcije->setEditTriggers(QAbstractItemView::NoEditTriggers);
+    QHeaderView *header = nedavneTransakcije->horizontalHeader();
+    header->setSectionResizeMode(QHeaderView::Stretch);
 
 
     glavniLayout->addWidget(nedavneTransakcije);
