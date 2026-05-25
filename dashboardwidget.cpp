@@ -84,6 +84,10 @@ DashboardWidget::DashboardWidget(QWidget *parent)
 
     model = new TransactionModel(this);
 
+    QFrame *tableContainer = new QFrame();
+    tableContainer->setObjectName("TransactionsContainer");
+    QVBoxLayout *containerLayout = new QVBoxLayout(tableContainer);
+    containerLayout->setContentsMargins(0, 0, 0, 0);
     nedavneTransakcije = new QTableView();
     nedavneTransakcije->setModel(model);
     nedavneTransakcije->hideColumn(0);
@@ -93,9 +97,12 @@ DashboardWidget::DashboardWidget(QWidget *parent)
     nedavneTransakcije->setEditTriggers(QAbstractItemView::NoEditTriggers);
     QHeaderView *header = nedavneTransakcije->horizontalHeader();
     header->setSectionResizeMode(QHeaderView::Stretch);
-
-
-    glavniLayout->addWidget(nedavneTransakcije);
+    header->setDefaultAlignment(Qt::AlignCenter);
+    nedavneTransakcije->verticalHeader()->setVisible(false);
+    nedavneTransakcije->setShowGrid(false);
+    nedavneTransakcije->verticalHeader()->setDefaultSectionSize(45);
+    containerLayout->addWidget(nedavneTransakcije);
+    glavniLayout->addWidget(tableContainer);
     osvjeziPrikaz();
 }
 

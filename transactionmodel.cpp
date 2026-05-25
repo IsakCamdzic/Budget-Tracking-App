@@ -48,11 +48,25 @@ QVariant TransactionModel::data(const QModelIndex &index, int role) const
 
     if(role == Qt::ForegroundRole && index.column()== 1){
         if(t.getTip() == Transakcija::Tip::Prihod){
-            return QColor(0x10B981);
+            return QColor(0x00E5A3);
         }
         else
-            return QColor(0xF43F5E);
+            return QColor(0xEB5757);
     }
+
+    if(role == Qt::ForegroundRole && index.column()== 5){
+        if(t.getTip() == Transakcija::Tip::Prihod){
+            return QColor(0x00E5A3);
+        }
+        else
+            return QColor(0xEB5757);
+    }
+    if (role == Qt::TextAlignmentRole) {
+        if (col == 5)
+            return QVariant(Qt::AlignVCenter | Qt::AlignRight);
+        return QVariant(Qt::AlignVCenter | Qt::AlignLeft);
+    }
+
     return QVariant();
 }
 
