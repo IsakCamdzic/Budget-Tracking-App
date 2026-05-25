@@ -6,5 +6,10 @@
         <file>income_icon.png</file>
         <file>balance_icon.png</file>
         <file>expense_icon.png</file>
+        <file>dashboard_icon.png</file>
+        <file>line_chart_icon.png</file>
+        <file>monthly_overview_icon.png</file>
+        <file>pie_chart_icon.png</file>
+        <file>add_transaction.png</file>
     </qresource>
 </RCC>

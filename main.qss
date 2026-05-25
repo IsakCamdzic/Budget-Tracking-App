@@ -24,6 +24,12 @@ QPushButton#SidebarTab {
     font-size: 14px;
     margin: 2px 8px;
 }
+QPushButton#SidebarTab:icon{
+    width: 20px;
+    height: 20px;
+    margin-right: 8px;
+}
+
 
 QPushButton#SidebarTab:hover {
     background-color: #1e293b;
@@ -41,12 +47,14 @@ QPushButton#SidebarTab:checked {
 QPushButton#dodajTransakcijuBtn {
     background-color: #00E5A3;
     color: #031427;
-    border-radius: 12px;
-    padding: 14px 16px;
-    font-weight: bold;
-    font-size: 14px;
     border: none;
-    margin: 8px 8px 24px 8px;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-family: "Inter", "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: none;
+    margin-bottom: 10px;
 }
 
 QPushButton#dodajTransakcijuBtn:hover {
@@ -83,9 +91,6 @@ QFrame#IncomeCard {
     border-radius: 12px;
     padding: 16px;
 }
-#IncomeCard #CardIcon {
-    image: url(:/images/income_icon.png);
-}
 
 /* Expense card specifično */
 QFrame#ExpenseCard {
@@ -95,6 +100,7 @@ QFrame#ExpenseCard {
     border-radius: 12px;
     padding: 16px;
 }
+
 
 /* Balance card specifično */
 QFrame#BalanceCard {

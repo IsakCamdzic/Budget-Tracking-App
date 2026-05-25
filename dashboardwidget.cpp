@@ -47,7 +47,7 @@ DashboardWidget::DashboardWidget(QWidget *parent)
     QLabel *iconLabel = new QLabel();
     iconLabel->setObjectName("CardIcon");
     iconLabel->setFixedSize(48, 48);
-    iconLabel->setPixmap(QPixmap(":/images/income_icon.png").scaled(24, 24, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+    iconLabel->setPixmap(QPixmap(":/images/income_icon.png").scaled(48,48, Qt::KeepAspectRatio, Qt::SmoothTransformation));
 
     // Dodavanje u glavni layout
     mainCardLayout->addLayout(textLayout);
@@ -56,44 +56,77 @@ DashboardWidget::DashboardWidget(QWidget *parent)
 
     kartice->addWidget(prihodKartica);
 
-    //RASHOD KARTICA
+
+    // RASHOD KARTICA
     QFrame *rashodKartica = new QFrame();
     rashodKartica->setObjectName("ExpenseCard");
     rashodKartica->setFixedHeight(120);
 
-    QVBoxLayout *rashodLayout = new QVBoxLayout();
-    rashodLayout->setSpacing(8);
+    QHBoxLayout *mainCardLayoutRashod = new QHBoxLayout(rashodKartica);
+    mainCardLayoutRashod->setContentsMargins(16, 16, 16, 16);
 
-    rashodKartica->setLayout(rashodLayout);
-    QLabel *mjesecniRashod = new QLabel("Mjesecni rashod");
+    QVBoxLayout *textLayoutRashod = new QVBoxLayout();
+    textLayoutRashod->setSpacing(4);
+
+    QLabel *mjesecniRashod = new QLabel("MJESEČNI RASHOD");
     mjesecniRashod->setObjectName("CardLabel");
 
     vrijednostRashoda = new QLabel();
     vrijednostRashoda->setObjectName("ExpenseValue");
 
-    rashodLayout->addWidget(mjesecniRashod);
-    rashodLayout->addWidget(vrijednostRashoda);
-    rashodLayout->addStretch();
+    textLayoutRashod->addWidget(mjesecniRashod);
+    textLayoutRashod->addWidget(vrijednostRashoda);
+    textLayoutRashod->addStretch();
+
+    QLabel *iconLabelRashod = new QLabel();
+    iconLabelRashod->setObjectName("CardIcon");
+    iconLabelRashod->setFixedSize(48, 48);
+    QPixmap pixmapRashod(":/images/expense_icon.png");
+    iconLabelRashod->setPixmap(pixmapRashod.scaled(48, 48, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+    iconLabelRashod->setScaledContents(true);
+
+    // Dodavanje u glavni layout
+    mainCardLayoutRashod->addLayout(textLayoutRashod);
+    mainCardLayoutRashod->addStretch();
+    mainCardLayoutRashod->addWidget(iconLabelRashod);
+
     kartice->addWidget(rashodKartica);
 
-    //STANJE KARTICA
+
+    // STANJE KARTICA
     QFrame *stanjeKartica = new QFrame();
     stanjeKartica->setObjectName("BalanceCard");
     stanjeKartica->setFixedHeight(120);
 
-    QVBoxLayout *stanjeLayout = new QVBoxLayout();
-    stanjeLayout->setSpacing(8);
+    QHBoxLayout *mainCardLayoutStanje = new QHBoxLayout(stanjeKartica);
+    mainCardLayoutStanje->setContentsMargins(16, 16, 16, 16);
 
-    stanjeKartica->setLayout(stanjeLayout);
-    QLabel *mjesecnoStanje = new QLabel("Trenutno stanje");
+    QVBoxLayout *textLayoutStanje = new QVBoxLayout();
+    textLayoutStanje->setSpacing(4);
+
+    QLabel *mjesecnoStanje = new QLabel("TRENUTNO STANJE");
     mjesecnoStanje->setObjectName("CardLabel");
+
     vrijednostStanja = new QLabel();
     vrijednostStanja->setObjectName("BalanceValue");
-    stanjeLayout->addWidget(mjesecnoStanje);
-    stanjeLayout->addWidget(vrijednostStanja);
-    stanjeLayout->addStretch();
-    kartice->addWidget(stanjeKartica);
 
+    textLayoutStanje->addWidget(mjesecnoStanje);
+    textLayoutStanje->addWidget(vrijednostStanja);
+    textLayoutStanje->addStretch();
+
+    QLabel *iconLabelStanje = new QLabel();
+    iconLabelStanje->setObjectName("CardIcon");
+    iconLabelStanje->setFixedSize(48, 48);
+    QPixmap pixmapStanje(":/images/balance_icon.png");
+    iconLabelStanje->setPixmap(pixmapStanje.scaled(48, 48, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+    iconLabelStanje->setScaledContents(true);
+
+    // Dodavanje u glavni layout
+    mainCardLayoutStanje->addLayout(textLayoutStanje);
+    mainCardLayoutStanje->addStretch();
+    mainCardLayoutStanje->addWidget(iconLabelStanje);
+
+    kartice->addWidget(stanjeKartica);
     glavniLayout->addLayout(kartice);
 
     model = new TransactionModel(this);

@@ -64,7 +64,7 @@ QVariant TransactionModel::data(const QModelIndex &index, int role) const
     if (role == Qt::TextAlignmentRole) {
         if (col == 5)
             return QVariant(Qt::AlignVCenter | Qt::AlignRight);
-        return QVariant(Qt::AlignVCenter | Qt::AlignLeft);
+        return QVariant(Qt::AlignVCenter | Qt::AlignHCenter);
     }
 
     return QVariant();

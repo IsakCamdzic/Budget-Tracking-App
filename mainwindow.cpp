@@ -14,14 +14,24 @@ MainWindow::MainWindow(QWidget *parent)
     sidebar->setObjectName("sidebar");
     QVBoxLayout *v_layout = new QVBoxLayout(sidebar);
     v_layout->setSpacing(4);
-    v_layout->setContentsMargins(8, 8, 8, 8);
+    v_layout->setContentsMargins(12,8,16,8);
     v_layout->setAlignment(Qt::AlignTop);
     p_dodajTransakciju = new QPushButton("Dodaj transakciju", this);
+    p_dodajTransakciju->setIcon(QIcon(":/images/add_transaction.png"));
+    p_dodajTransakciju->setIconSize(QSize(20,20));
     p_dodajTransakciju->setObjectName("dodajTransakcijuBtn");
     p_glavniMeni = new QPushButton("Glavni meni", this);
+    p_glavniMeni->setIcon(QIcon(":/images/dashboard_icon.png"));
+    p_glavniMeni->setIconSize(QSize(20,20));
     p_mjesecniPrikaz = new QPushButton("Mjesečni prikaz", this);
+    p_mjesecniPrikaz->setIcon(QIcon(":/images/monthly_overview_icon.png"));
+    p_mjesecniPrikaz->setIconSize(QSize(20,20));
     p_chartPrikaz = new QPushButton("Grafikon", this);
+    p_chartPrikaz->setIcon(QIcon(":/images/line_chart_icon.png"));
+    p_chartPrikaz->setIconSize(QSize(20,20));
     p_chartKategorija = new QPushButton("Potrosnja po kategoriji", this);
+    p_chartKategorija->setIcon(QIcon(":/images/pie_chart_icon.png"));
+    p_chartKategorija->setIconSize(QSize(20,20));
 
     QButtonGroup *sidebarGroup = new QButtonGroup(this);
     sidebarGroup->setExclusive(true);
