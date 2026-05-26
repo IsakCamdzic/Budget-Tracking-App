@@ -8,6 +8,8 @@
 #include<QFormLayout>
 #include<QMessageBox>
 #include<QGridLayout>
+#include <qtoolbutton.h>
+
 DodajTransakcijuDialog::DodajTransakcijuDialog(QWidget *parent, int id) : QDialog(parent), m_id(id)
 {
     setFixedSize(500, 600);
@@ -24,8 +26,10 @@ DodajTransakcijuDialog::DodajTransakcijuDialog(QWidget *parent, int id) : QDialo
     m_tipGrupa = new QButtonGroup(this);
     m_tipGrupa->setExclusive(true);
     QPushButton *prihod = new QPushButton("Prihod");
+    prihod->setIcon(QIcon(":/images/income_icon.png"));
     prihod->setObjectName("prihodBtn");
     QPushButton *rashod = new QPushButton("Rashod");
+    rashod->setIcon(QIcon(":/images/expense_icon.png"));
     rashod->setObjectName("rashodBtn");
     m_tipGrupa->addButton(prihod);
     m_tipGrupa->addButton(rashod);
@@ -73,6 +77,9 @@ DodajTransakcijuDialog::DodajTransakcijuDialog(QWidget *parent, int id) : QDialo
         btn->setProperty("tip", "Prihod");
         m_kategorijaGrupa->addButton(btn, prihodKategorije[i].first);
         btn->setCheckable(true);
+        btn->setIcon(QIcon(":/images/" + prihodKategorije[i].second + ".png"));
+        btn->setIconSize(QSize(30,30));
+        btn->setFixedSize(110,70);
 
         int row = i/3;
         int col =i % 3;
@@ -86,8 +93,11 @@ DodajTransakcijuDialog::DodajTransakcijuDialog(QWidget *parent, int id) : QDialo
         btn->setCheckable(true);
         btn->setProperty("tip", "Rashod");
         btn->setVisible(false);
-        btn->setIcon(QIcon(":/icons/" + rashodKategorije[i].second + ".png"));
-        btn->setIconSize(QSize(24,24));
+        btn->setIcon(QIcon(":/images/" + rashodKategorije[i].second + ".png"));
+        btn->setIconSize(QSize(30,30));
+        btn->setFixedSize(110,70);
+
+
         m_kategorijaGrupa->addButton(btn, rashodKategorije[i].first);
         int row = i/3;
         int col =i % 3;

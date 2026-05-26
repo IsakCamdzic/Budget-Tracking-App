@@ -21,5 +21,8 @@
         <file>Zabava.png</file>
         <file>Zdravlje.png</file>
         <file>Obrazovanje.png</file>
+        <file>Freelance.png</file>
+        <file>Plata.png</file>
+        <file>Prodaja.png</file>
     </qresource>
 </RCC>

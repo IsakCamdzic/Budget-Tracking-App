@@ -65,7 +65,6 @@ bool dbManager::createTables(){
         ");";
 
     const QStringList kategorije { "Rezije" , "Hrana" , "Automobil" , "Zabava" , "Obrazovanje" , "Shopping" , "Zdravlje" , "Ljubimac", "Ostalo"};
-
     for(const QString& kat : kategorije){
         query.prepare("INSERT OR IGNORE INTO kategorija (naziv) VALUES (?)");
         query.addBindValue(kat);
