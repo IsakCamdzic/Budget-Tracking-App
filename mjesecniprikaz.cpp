@@ -11,11 +11,15 @@ MjesecniPrikaz::MjesecniPrikaz(QWidget *parent)
 {
     QVBoxLayout *glavniLayout = new QVBoxLayout(this);
     QHBoxLayout *filterLayout = new QHBoxLayout();
+    QLabel *title = new QLabel("Mjesecni Pregled");
+    title->setObjectName("Title");
+    glavniLayout->addWidget(title);
 
     QLabel *hintZaBrisanjeiIzmjenu = new QLabel("TIP:\nDesni klik na red brise transakciju.\nDupli klik na red omogucava izmjenu transakcije");
 
-    glavniLayout->addWidget(hintZaBrisanjeiIzmjenu);
-
+    QVBoxLayout *layoutMjesec = new QVBoxLayout();
+    QLabel *mjesecNaslov = new QLabel("MJESEC");
+    layoutMjesec->addWidget(mjesecNaslov);
     m_mjesecFilter = new QComboBox();
     QStringList mjeseci = {"Januar", "Februar", "Mart", "April", "Maj", "Juni",
                            "Juli", "August", "Septembar", "Oktobar", "Novembar", "Decembar"};
@@ -23,14 +27,22 @@ MjesecniPrikaz::MjesecniPrikaz(QWidget *parent)
         m_mjesecFilter->addItem(mjeseci[i], i+1);
     }
     m_mjesecFilter->setCurrentIndex(QDate::currentDate().month()-1);
+    layoutMjesec->addWidget(m_mjesecFilter);
+
+    QVBoxLayout *layoutGodina = new QVBoxLayout();
+    QLabel *godinaNaslov = new QLabel("GODINA");
+    layoutGodina->addWidget(godinaNaslov);
     m_godinaFilter = new QComboBox();
     int trenutnaGodina = QDate::currentDate().year();
     for(int g = 2020; g <= trenutnaGodina; g++){
         m_godinaFilter->addItem(QString::number(g), g);
     }
     m_godinaFilter->setCurrentIndex(m_godinaFilter->count()-1);
-    filterLayout->addWidget(m_mjesecFilter);
-    filterLayout->addWidget(m_godinaFilter);
+    layoutGodina->addWidget(m_godinaFilter);
+
+    filterLayout->addLayout(layoutMjesec);
+    filterLayout->addLayout(layoutGodina);
+    filterLayout->addWidget(hintZaBrisanjeiIzmjenu);
     glavniLayout->addLayout(filterLayout);
 
     m_model = new TransactionModel(this);
