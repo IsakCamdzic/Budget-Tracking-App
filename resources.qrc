@@ -12,5 +12,14 @@
         <file>pie_chart_icon.png</file>
         <file>add_transaction.png</file>
         <file>info_icon_tip.png</file>
+        <file>Automobil.png</file>
+        <file>Hrana.png</file>
+        <file>Ljubimac.png</file>
+        <file>Ostalo.png</file>
+        <file>Rezije.png</file>
+        <file>Shopping.png</file>
+        <file>Zabava.png</file>
+        <file>Zdravlje.png</file>
+        <file>Obrazovanje.png</file>
     </qresource>
 </RCC>

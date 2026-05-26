@@ -248,41 +248,134 @@ QLineEdit:focus, QComboBox:focus, QDateEdit:focus, QDoubleSpinBox:focus {
 
 
 /* ==================== DIALOG (Dodaj transakciju) ==================== */
+
+/* Glavni prozor dijaloga */
 QDialog {
-    background-color: #0b1c30;
-    border: 1px solid #2a3a4f;
-    border-radius: 16px;
-}
-
-QDialog QLabel {
+    background-color: #031427;
     color: #E2E8F0;
-    font-size: 13px;
+    font-family: "Inter", "Segoe UI", sans-serif;
 }
 
-QPushButton#DialogOkBtn {
-    background-color: #00E5A3;
-    color: #031427;
-    border-radius: 8px;
-    padding: 10px 24px;
+/* Naslov modala */
+QLabel#naslov {
+    font-size: 20px;
     font-weight: bold;
-    border: none;
+    color: #FFFFFF;
+    margin-bottom: 10px;
 }
 
-QPushButton#DialogOkBtn:hover {
+/* Labeli sekcija (TIP TRANSAKCIJE, Iznos, Datum, KATEGORIJA...) */
+QLabel#tipTransakcije,QLabel#iznosLabel,QLabel#datumLabel {
+    color: #94A3B8;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 5px;
+}
+
+
+QPushButton#prihodBtn, QPushButton#rashodBtn {
+    background-color: #1e293b;
+    color: #94A3B8;
+    border: 1px solid #2a3a4f;
+    border-radius: 6px;
+    padding: 10px;
+    font-weight: bold;
+    min-height: 20px;
+}
+
+QPushButton#prihodBtn:checked {
+    background-color: rgba(0, 229, 163, 0.15);
+    border: 2px solid #00E5A3;
+    color: #00E5A3;
+}
+
+QPushButton#rashodBtn:checked {
+    background-color: rgba(235, 87, 87, 0.15);
+    border: 2px solid #EB5757;
+    color: #EB5757;
+}
+
+/* --- INPUT POLJA (Iznos, Datum, Opis) --- */
+
+QDoubleSpinBox#iznosSpin, QDateEdit#datumEdit, QTextEdit#opisEdit {
+    background-color: #000f21;
+    border: 1px solid #2a3a4f;
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: #FFFFFF;
+    font-size: 14px;
+}
+
+QDoubleSpinBox#iznosSpin:focus, QDateEdit#datumEdit:focus, QTextEdit#opisEdit:focus {
+    border: 1px solid #3B82F6;
+}
+
+QDoubleSpinBox#iznosSpin::up-button, QDoubleSpinBox#iznosSpin::down-button {
+    width: 0px;
+}
+
+/* --- MREŽA KATEGORIJA (CategoryButton) --- */
+
+QPushButton#CategoryButton {
+    background-color: #0b1c30;
+    color: #E2E8F0;
+    border: 1px solid #2a3a4f;
+    border-radius: 10px;
+    padding: 15px 10px;
+    font-size: 13px;
+    text-align: center;
+}
+
+QPushButton#CategoryButton:hover {
+    background-color: #1e293b;
+    border-color: #3B82F6;
+}
+
+QPushButton#CategoryButton:checked {
+    background-color: rgba(59, 130, 246, 0.1);
+    border: 2px solid #3B82F6;
+    color: #FFFFFF;
+}
+
+QPushButton#p_sacuvaj {
+    background-color: #00E5A3; /* Fiscal Emerald */
+    color: #031427;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 30px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+QPushButton#p_sacuvaj:hover {
     background-color: #00FFB5;
 }
 
-QPushButton#DialogCancelBtn {
+QPushButton#p_odustani {
     background-color: transparent;
     color: #94A3B8;
     border: 1px solid #2a3a4f;
     border-radius: 8px;
-    padding: 10px 24px;
+    padding: 12px 30px;
+    font-weight: 500;
 }
 
-QPushButton#DialogCancelBtn:hover {
+QPushButton#p_odustani:hover {
     background-color: #1e293b;
     color: #FFFFFF;
+}
+
+/* Stilizacija scrollbara za QTextEdit */
+QScrollBar:vertical {
+    background: transparent;
+    width: 6px;
+}
+
+QScrollBar::handle:vertical {
+    background: #2a3a4f;
+    border-radius: 3px;
 }
 
 /* ==================== STATUSNI INDIKATORI ==================== */
