@@ -244,26 +244,8 @@ QLineEdit:focus, QComboBox:focus, QDateEdit:focus, QDoubleSpinBox:focus {
     outline: none;
 }
 
-QComboBox::drop-down {
-    border: none;
-    width: 30px;
-}
 
-QComboBox::down-arrow {
-    image: none;
-    border-left: 5px solid transparent;
-    border-right: 5px solid transparent;
-    border-top: 5px solid #94A3B8;
-    margin-right: 10px;
-}
 
-QComboBox QAbstractItemView {
-    background-color: #000f21;
-    border: 1px solid #2a3a4f;
-    color: #E2E8F0;
-    selection-background-color: #00E5A3;
-    selection-color: #031427;
-}
 
 /* ==================== DIALOG (Dodaj transakciju) ==================== */
 QDialog {
@@ -332,67 +314,18 @@ QLabel#CategoryBadge {
     font-size: 11px;
 }
 
-/* ==================== SCROLLBAR ==================== */
-QScrollBar:vertical {
-    background-color: #031427;
-    width: 8px;
-    border-radius: 4px;
-}
-
-QScrollBar::handle:vertical {
-    background-color: #2a3a4f;
-    min-height: 30px;
-    border-radius: 4px;
-}
-
-QScrollBar::handle:vertical:hover {
-    background-color: #3a4a5f;
-}
-
-QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
-    height: 0px;
-}
-
-QScrollBar:horizontal {
-    background-color: #031427;
-    height: 8px;
-    border-radius: 4px;
-}
-
-QScrollBar::handle:horizontal {
-    background-color: #2a3a4f;
-    min-width: 30px;
-    border-radius: 4px;
-}
-
-/* ==================== CHART WIDGET ==================== */
-QChartView {
-    background-color: #0b1c30;
-    border: 1px solid #2a3a4f;
-    border-radius: 12px;
-}
-
-/* ==================== TOOLTIP ==================== */
-QToolTip {
-    background-color: #1e293b;
-    color: #E2E8F0;
-    border: 1px solid #2a3a4f;
-    border-radius: 6px;
-    padding: 6px 10px;
-}
-
 /* ==================== DASHBOARD NASLOVI ==================== */
 QLabel#Title {
     font-size: 24px;
     font-weight: bold;
     color: #FFFFFF;
     letter-spacing: -0.02em;
+    margin-bottom: 10px;
 }
 
 QLabel#SubTitle {
     font-size: 14px;
     color: #94A3B8;
-    margin-top: 4px;
 }
 
 /* ==================== KARTICE ==================== */
@@ -472,4 +405,73 @@ QHeaderView::section:first {
 
 QHeaderView::section:last {
     border-top-right-radius: 12px;
+}
+
+/* ==================== MJESECNI PRIKAZ ==================== */
+
+QFrame#hintFrame {
+    background-color: rgba(14, 30, 50, 0.4);
+    border: 1px solid #2a3a4f;
+    border-radius: 8px;
+    margin-left: 10px;
+}
+
+
+QLabel#tip {
+    color: #94A3B8;
+    font-family: "Inter", "Segoe UI", sans-serif;
+    font-size: 13px;
+    padding-left: 5px;
+}
+
+
+QLabel#godinaNaslov, QLabel#mjesecNaslov {
+    color: #94A3B8;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+}
+
+QComboBox#mjesecFilter, QComboBox#godinaFilter {
+    background-color: #000f21; /* surface-container-lowest */
+    border: 1px solid #2a3a4f;
+    border-radius: 6px;
+    padding: 8px 12px;
+    color: #FFFFFF;
+    font-family: "Inter", "Segoe UI", sans-serif;
+    font-size: 14px;
+    min-width: 120px;
+}
+
+QComboBox#mjesecFilter:hover, QComboBox#godinaFilter:hover {
+    border: 1px solid #3B82F6;
+    background-color: #0b1c30;
+}
+
+QComboBox#mjesecFilter:focus, QComboBox#godinaFilter:focus {
+    border: 1px solid #00E5A3; /* Fiscal Emerald fokus */
+}
+
+QComboBox::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 25px;
+    border: none;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #0b1c30;
+    border: 1px solid #2a3a4f;
+    selection-background-color: #1e293b;
+    selection-color: #00E5A3;
+    outline: none;
+}
+
+QFrame#stanjeFrame {
+    background-color: #0b1c30;
+    border: 1px solid #2a3a4f;
+    border-radius: 12px;
+    margin-top: 20px;
 }

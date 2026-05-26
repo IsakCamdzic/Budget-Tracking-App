@@ -3,6 +3,7 @@
 #include<QHBoxLayout>
 #include<QMessageBox>
 #include<QLabel>
+#include <qheaderview.h>
 #include "dbmanager.h"
 #include "dodajtransakcijudialog.h"
 
@@ -15,10 +16,27 @@ MjesecniPrikaz::MjesecniPrikaz(QWidget *parent)
     title->setObjectName("Title");
     glavniLayout->addWidget(title);
 
-    QLabel *hintZaBrisanjeiIzmjenu = new QLabel("TIP:\nDesni klik na red brise transakciju.\nDupli klik na red omogucava izmjenu transakcije");
+    QFrame *HintFrame = new QFrame();
+    HintFrame->setObjectName("hintFrame");
+
+    QHBoxLayout *hintLayout = new QHBoxLayout(HintFrame);
+    hintLayout->setContentsMargins(12, 12, 12, 12);
+
+    QLabel *hintIcon = new QLabel();
+    QPixmap pixmap(":/images/info_icon_tip.png");
+    hintIcon->setPixmap(pixmap.scaled(16,16, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+
+    QLabel *hintZaBrisanjeiIzmjenu = new QLabel("Desni klik na red - briše transakciju | Dupli klik - omogućava izmjenu");
+    hintZaBrisanjeiIzmjenu->setObjectName("tip");
+
+    hintLayout->addWidget(hintIcon);
+    hintLayout->addWidget(hintZaBrisanjeiIzmjenu);
+    hintLayout->addStretch();
+
 
     QVBoxLayout *layoutMjesec = new QVBoxLayout();
     QLabel *mjesecNaslov = new QLabel("MJESEC");
+    mjesecNaslov->setObjectName("mjesecNaslov");
     layoutMjesec->addWidget(mjesecNaslov);
     m_mjesecFilter = new QComboBox();
     QStringList mjeseci = {"Januar", "Februar", "Mart", "April", "Maj", "Juni",
@@ -27,12 +45,15 @@ MjesecniPrikaz::MjesecniPrikaz(QWidget *parent)
         m_mjesecFilter->addItem(mjeseci[i], i+1);
     }
     m_mjesecFilter->setCurrentIndex(QDate::currentDate().month()-1);
+    m_mjesecFilter->setObjectName("mjesecFilter");
     layoutMjesec->addWidget(m_mjesecFilter);
 
     QVBoxLayout *layoutGodina = new QVBoxLayout();
     QLabel *godinaNaslov = new QLabel("GODINA");
+    godinaNaslov->setObjectName("godinaNaslov");
     layoutGodina->addWidget(godinaNaslov);
     m_godinaFilter = new QComboBox();
+    m_godinaFilter->setObjectName("godinaFilter");
     int trenutnaGodina = QDate::currentDate().year();
     for(int g = 2020; g <= trenutnaGodina; g++){
         m_godinaFilter->addItem(QString::number(g), g);
@@ -42,26 +63,44 @@ MjesecniPrikaz::MjesecniPrikaz(QWidget *parent)
 
     filterLayout->addLayout(layoutMjesec);
     filterLayout->addLayout(layoutGodina);
-    filterLayout->addWidget(hintZaBrisanjeiIzmjenu);
+    filterLayout->addWidget(HintFrame);
     glavniLayout->addLayout(filterLayout);
 
+    QFrame *mjesecnaTabelaKontejner = new QFrame();
+    mjesecnaTabelaKontejner->setObjectName("MjesecnaTabelaKontejner");
+    QVBoxLayout *kontejnerLayout = new QVBoxLayout(mjesecnaTabelaKontejner);
+    kontejnerLayout->setContentsMargins(0,0,0,0);
     m_model = new TransactionModel(this);
     m_tabela = new QTableView(this);
+    m_tabela->setObjectName("mjesecnaTabela");
     m_tabela->setModel(m_model);
     m_tabela->hideColumn(0);
     m_tabela->setContextMenuPolicy(Qt::CustomContextMenu);
+    m_tabela->setAlternatingRowColors(true);
+    m_tabela->setSelectionBehavior(QAbstractItemView::SelectRows);
+    m_tabela->setEditTriggers(QAbstractItemView::NoEditTriggers);
+    QHeaderView *header = m_tabela->horizontalHeader();
+    header->setSectionResizeMode(QHeaderView::Stretch);
+    header->setDefaultAlignment(Qt::AlignCenter);
+    m_tabela->verticalHeader()->setVisible(false);
+    m_tabela->setShowGrid(false);
+    m_tabela->verticalHeader()->setDefaultSectionSize(45);
     connect(m_tabela, &QTableView::customContextMenuRequested,
             this, &MjesecniPrikaz::onTableRightClick);
     glavniLayout->addWidget(m_tabela);
 
-    QHBoxLayout *layoutStanja = new QHBoxLayout();
+    QFrame *stanjeFrame = new QFrame();
+    stanjeFrame->setObjectName("stanjeFrame");
+    QHBoxLayout *layoutStanja = new QHBoxLayout(stanjeFrame);
+    layoutStanja->setSpacing(20);
+    layoutStanja->setContentsMargins(20,16,20,16);
     m_ukupniMjesecniPrihod = new QLabel();
     m_ukupniMjesecniRashod = new QLabel();
     m_raspolozivoStanje = new QLabel();
     layoutStanja->addWidget(m_ukupniMjesecniPrihod);
     layoutStanja->addWidget(m_ukupniMjesecniRashod);
     layoutStanja->addWidget(m_raspolozivoStanje);
-    glavniLayout->addLayout(layoutStanja);
+    glavniLayout->addWidget(stanjeFrame);
     connect(m_mjesecFilter, &QComboBox::currentIndexChanged, this, &MjesecniPrikaz::osvjeziPrikaz);
     connect(m_godinaFilter, &QComboBox::currentIndexChanged, this, &MjesecniPrikaz::osvjeziPrikaz);
     connect(m_tabela, &QTableView::doubleClicked, this, &MjesecniPrikaz::onDuplikiKlik);

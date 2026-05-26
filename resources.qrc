@@ -11,5 +11,6 @@
         <file>monthly_overview_icon.png</file>
         <file>pie_chart_icon.png</file>
         <file>add_transaction.png</file>
+        <file>info_icon_tip.png</file>
     </qresource>
 </RCC>
