@@ -26,7 +26,7 @@ MjesecniPrikaz::MjesecniPrikaz(QWidget *parent)
     QPixmap pixmap(":/images/info_icon_tip.png");
     hintIcon->setPixmap(pixmap.scaled(16,16, Qt::KeepAspectRatio, Qt::SmoothTransformation));
 
-    QLabel *hintZaBrisanjeiIzmjenu = new QLabel("Desni klik na red - briše transakciju | Dupli klik - omogućava izmjenu");
+    QLabel *hintZaBrisanjeiIzmjenu = new QLabel("Desni klik na red - briše transakciju.\nDupli klik - omogućava izmjenu.");
     hintZaBrisanjeiIzmjenu->setObjectName("tip");
 
     hintLayout->addWidget(hintIcon);
@@ -97,6 +97,9 @@ MjesecniPrikaz::MjesecniPrikaz(QWidget *parent)
     m_ukupniMjesecniPrihod = new QLabel();
     m_ukupniMjesecniRashod = new QLabel();
     m_raspolozivoStanje = new QLabel();
+    m_ukupniMjesecniPrihod->setObjectName("prihodLabel");
+    m_ukupniMjesecniRashod->setObjectName("rashodLabel");
+    m_raspolozivoStanje->setObjectName("stanjeLabel");
     layoutStanja->addWidget(m_ukupniMjesecniPrihod);
     layoutStanja->addWidget(m_ukupniMjesecniRashod);
     layoutStanja->addWidget(m_raspolozivoStanje);
@@ -115,6 +118,7 @@ void MjesecniPrikaz::osvjeziStanje()
     double rashod = dbManager::getInstance()->getMjesecniRashod(mjesec,godina);
     double raspolozivoStanje = prihod - rashod;
     m_ukupniMjesecniPrihod->setText(QString("Prihod: %1 KM").arg(prihod, 0, 'f', 2));
+
     m_ukupniMjesecniRashod->setText(QString("Rashod: %1 KM").arg(rashod, 0, 'f', 2));
     m_raspolozivoStanje->setText(QString("Stanje: %1 KM").arg(raspolozivoStanje, 0, 'f', 2));
 }

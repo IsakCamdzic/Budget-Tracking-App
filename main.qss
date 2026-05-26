@@ -419,6 +419,7 @@ QFrame#hintFrame {
 
 QLabel#tip {
     color: #94A3B8;
+    font-weight: bold;
     font-family: "Inter", "Segoe UI", sans-serif;
     font-size: 13px;
     padding-left: 5px;
@@ -469,9 +470,50 @@ QComboBox QAbstractItemView {
     outline: none;
 }
 
+/* Glavni kontejner za kartice stanja */
 QFrame#stanjeFrame {
-    background-color: #0b1c30;
-    border: 1px solid #2a3a4f;
+    background-color: transparent;
+    border: none;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+QLabel#prihodLabel, QLabel#rashodLabel, QLabel#stanjeLabel {
+    background-color: #0b1c30; /* surface-container-low */
+    border: 1px solid #2a3a4f; /* outline-variant */
     border-radius: 12px;
-    margin-top: 20px;
+    padding: 16px 20px;
+    font-family: "Inter", "Segoe UI", sans-serif;
+    font-size: 16px;
+    min-width: 250px;
+}
+
+
+QLabel#prihodLabel {
+    border-left: 4px solid #00E5A3;
+    color: #00E5A4;
+}
+
+QLabel#rashodLabel {
+    border-left: 4px solid #EB5757;
+    color: #EB5757;
+}
+
+QLabel#stanjeLabel {
+    border-left: 4px solid #3B82F6;
+    color: #3B82F6;
+
+}
+
+
+QLabel#prihodLabel,
+QLabel#rashodLabel,
+QLabel#stanjeLabel{
+    font-size: 24px;
+    font-weight: bold;
+}
+
+QLabel#prihodLabel:hover, QLabel#rashodLabel:hover, QLabel#stanjeLabel:hover {
+    background-color: #1e293b;
+    border-color: #3B82F6;
 }
