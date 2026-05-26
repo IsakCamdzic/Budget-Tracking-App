@@ -20,6 +20,7 @@ ChartWidget::ChartWidget(QWidget *parent)
         filterGodina->addItem(QString::number(g), g);
     }
     filterGodina->setCurrentIndex(filterGodina->count()-1);
+    filterGodina->setObjectName("filterGodina");
     glavniLayout->addWidget(filterGodina);
 
     napraviGrafikon(filterGodina->currentData().toInt());
@@ -31,10 +32,10 @@ ChartWidget::ChartWidget(QWidget *parent)
 
 void ChartWidget::napraviGrafikon(int godina)
 {
-    setPrihod = new QBarSet("Priliv");
+    setPrihod = new QBarSet("Prihod");
     setRashod = new QBarSet("Rashod");
-    setPrihod->setColor(QColor(0x10B981));
-    setRashod->setColor(QColor(0xF43F5E));
+    setPrihod->setColor(QColor(0x00E5A3));
+    setRashod->setColor(QColor(0xEB5757));
 
     QStringList mjeseci = {"Jan", "Feb", "Mar", "Apr", "Maj", "Jun",
                            "Jul", "Aug", "Sep", "Okt", "Nov", "Dec"};
@@ -49,19 +50,36 @@ void ChartWidget::napraviGrafikon(int godina)
     QBarSeries *series = new QBarSeries();
     series->append(setPrihod);
     series->append(setRashod);
+    series->setBarWidth(0.8);
 
     QChart *chart = new QChart();
     chart->addSeries(series);
     chart->setTitle("Pregled kretanja godisnjih sredstava");
+    chart->setTitleFont(QFont("Inter",16, QFont::Bold));
+    chart->setTitleBrush(QBrush(QColor(0xFFFFFF)));
+    chart->setBackgroundBrush(Qt::NoBrush);
+    chart->setContentsMargins(10,10,10,10);
     chart->setAnimationOptions(QChart::SeriesAnimations);
     QBarCategoryAxis *axisX = new QBarCategoryAxis();
     axisX->append(mjeseci);
+    axisX->setLabelsColor(QColor(0x94A3B8));
+    axisX->setGridLineColor(QColor(0x1E293B));
+    axisX->setLineVisible(false);
     chart->addAxis(axisX,Qt::AlignBottom);
     series->attachAxis(axisX);
+
     QValueAxis *axisY = new QValueAxis();
     axisY->setTitleText("Iznos (u KM)");
+    axisY->setTitleBrush(QBrush(QColor(0x94A3B8)));
+    axisY->setLabelsColor(QColor(0x94A3B8));
+    axisY->setGridLineColor(QColor(0x1E293B));
+    axisY->setLabelFormat("%.0f");
     chart->addAxis(axisY, Qt::AlignLeft);
     series->attachAxis(axisY);
+
+    chart->legend()->setAlignment(Qt::AlignTop);
+    chart->legend()->setLabelColor(QColor(0xE2E8F0));
+    chart->legend()->setMarkerShape(QLegend::MarkerShapeRectangle);
     if(chartView){
         chartView->setChart(chart);
     } else {

@@ -517,3 +517,93 @@ QLabel#prihodLabel:hover, QLabel#rashodLabel:hover, QLabel#stanjeLabel:hover {
     background-color: #1e293b;
     border-color: #3B82F6;
 }
+
+/*=============== GRAFIKON ==================*/
+/* Glavni kontejner grafikona (QChartView) */
+QChartView {
+    background-color: #0b1c30;
+    border: 1px solid #2a3a4f;
+    border-radius: 12px;
+    padding: 10px;
+}
+
+QComboBox#filterGodina {
+    background-color: #000f21;
+    border: 1px solid #2a3a4f;
+    border-radius: 6px;
+    padding: 8px 12px;
+    color: #FFFFFF;
+    font-family: "Inter", sans-serif;
+    font-weight: bold;
+    min-width: 120px;
+    margin-bottom: 10px;
+}
+
+QComboBox#filterGodina:hover {
+    border-color: #3B82F6;
+}
+
+QComboBox#filterGodina QAbstractItemView {
+    background-color: #0b1c30;
+    border: 1px solid #2a3a4f;
+    selection-background-color: #1e293b;
+    selection-color: #00E5A3;
+}
+
+/*=====================PIE CHART===================*/
+
+/* Glavni kontejner grafikona */
+QChartView {
+    background-color: #0b1c30;
+    border: 1px solid #2a3a4f;
+    border-radius: 16px;
+    padding: 10px;
+}
+
+/* Kontejner legende */
+QWidget#kategorija {
+    background-color: transparent;
+}
+
+/* Stilovi za labele unutar legende */
+QLabel#legnedaNaziv {
+    color: #E2E8F0;
+    font-family: "Inter", sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+}
+
+QLabel#legendaIznos {
+    color: #94A3B8;
+    font-family: "Inter", sans-serif;
+    font-size: 20px;
+    margin-right: 10px;
+}
+
+QLabel#legendaPostotak {
+    color: #00E5A3; /* Fiscal Emerald */
+    font-family: "Inter", sans-serif;
+    font-size: 20px;
+    font-weight: bold;
+    min-width: 45px;
+    alignment: right;
+}
+
+/* ComboBox filteri (Mjesec/Godina) */
+QComboBox#filterMjesecKategorija, QComboBox#filterGodinaKategorija {
+    background-color: #000f21;
+    border: 1px solid #2a3a4f;
+    border-radius: 6px;
+    padding: 8px 12px;
+    color: #FFFFFF;
+    font-family: "Inter", sans-serif;
+    min-width: 130px;
+}
+
+QComboBox:hover {
+    border-color: #3B82F6;
+}
+
+QComboBox:focus {
+    border-color: #00E5A3;
+}
