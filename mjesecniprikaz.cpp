@@ -21,6 +21,7 @@ MjesecniPrikaz::MjesecniPrikaz(QWidget *parent)
 
     QHBoxLayout *hintLayout = new QHBoxLayout(HintFrame);
     hintLayout->setContentsMargins(12, 12, 12, 12);
+    hintLayout->setSpacing(10);
 
     QLabel *hintIcon = new QLabel();
     QPixmap pixmap(":/images/info_icon_tip.png");
@@ -72,7 +73,7 @@ MjesecniPrikaz::MjesecniPrikaz(QWidget *parent)
     kontejnerLayout->setContentsMargins(0,0,0,0);
     m_model = new TransactionModel(this);
     m_tabela = new QTableView(this);
-    m_tabela->setObjectName("mjesecnaTabela");
+    m_tabela->setObjectName("TransactionTable");
     m_tabela->setModel(m_model);
     m_tabela->hideColumn(0);
     m_tabela->setContextMenuPolicy(Qt::CustomContextMenu);
