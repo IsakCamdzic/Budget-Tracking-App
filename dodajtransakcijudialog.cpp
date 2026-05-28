@@ -1,5 +1,6 @@
 #include "dodajtransakcijudialog.h"
 #include "dbmanager.h"
+#include<QApplication>
 #include<QDialog>
 #include<QWidget>
 #include<QLabel>
@@ -8,10 +9,11 @@
 #include<QFormLayout>
 #include<QMessageBox>
 #include<QGridLayout>
-#include <qtoolbutton.h>
+#include<QSoundEffect>
 
 DodajTransakcijuDialog::DodajTransakcijuDialog(QWidget *parent, int id) : QDialog(parent), m_id(id)
 {
+    setWindowTitle("Dodaj transakciju");
     setFixedSize(500, 600);
     QVBoxLayout *layout = new QVBoxLayout(this);
     naslov = new QLabel("Nova transakcija");
@@ -121,6 +123,13 @@ DodajTransakcijuDialog::DodajTransakcijuDialog(QWidget *parent, int id) : QDialo
     layout_akcija->addWidget(p_sacuvaj);
 
     layout->addLayout(layout_akcija);
+
+    prihodSound = new QMediaPlayer(this);
+    prihodOutput = new QAudioOutput(this);
+    prihodSound->setAudioOutput(prihodOutput);
+    prihodSound->setSource(QUrl("qrc:/sounds/prihod_sound.wav"));
+    prihodOutput->setVolume(0.8);
+
     connect(m_tipGrupa, QOverload<QAbstractButton*>::of(&QButtonGroup::buttonClicked),
             this, &DodajTransakcijuDialog::onTipPromijenjen);
     connect(p_sacuvaj, &QPushButton::clicked, this, &DodajTransakcijuDialog::onSacuvaj);
@@ -207,6 +216,12 @@ void DodajTransakcijuDialog::onSacuvaj(){
                              QString("Pažnja! Ostalo vam je samo %1 KM za ovaj mjesec.")
                                  .arg(stanje, 0, 'f', 2));
     }
+    if (tip == Transakcija::Tip::Prihod) {
+        prihodSound->play();
+        qDebug() << "Media status:" << prihodSound->mediaStatus();
+        qDebug() << "Error:" << prihodSound->errorString();
+    }
+
 
     QString poruka = (m_id == -1) ? "Transakcija je uspješno dodana!" : "Transakcija je uspješno izmijenjena!";
     QMessageBox::information(this, "Uspješno", poruka);

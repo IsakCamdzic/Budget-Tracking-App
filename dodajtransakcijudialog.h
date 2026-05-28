@@ -6,6 +6,8 @@
 #include<QDateEdit>
 #include<QTextEdit>
 #include<QLabel>
+#include <QMediaPlayer>
+#include <QAudioOutput>
 class DodajTransakcijuDialog : public QDialog
 {
     Q_OBJECT
@@ -20,6 +22,10 @@ private:
     QDoubleSpinBox *m_iznos;
     QDateEdit *m_datum;
     QTextEdit *m_opis;
+
+    //Zvuk
+    QMediaPlayer *prihodSound;
+    QAudioOutput *prihodOutput;
 
     // Akcija
     QPushButton *p_sacuvaj;

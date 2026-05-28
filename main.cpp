@@ -6,7 +6,7 @@
 int main(int argc, char *argv[])
 {
     QApplication a(argc, argv);
-
+    a.setWindowIcon(QIcon(":/images/app_icon.png"));
     dbManager* db = dbManager::getInstance("C:/Projekti/OOPprojekat/src/bazaPodataka.db");
 
     if(!db->initialize()){
@@ -16,6 +16,7 @@ int main(int argc, char *argv[])
 
     qDebug() << "Baza uspjesno incijaliziarana";
     MainWindow w;
+    w.setWindowTitle("BudgetApp");
     QFile styleFile(":/style/main.qss");
     if(!styleFile.open(QFile::ReadOnly)){
         qWarning() << "Ne mogu otvoriti stylesheet!";

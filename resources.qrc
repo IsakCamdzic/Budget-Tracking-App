@@ -24,5 +24,9 @@
         <file>Freelance.png</file>
         <file>Plata.png</file>
         <file>Prodaja.png</file>
+        <file>app_icon.png</file>
+    </qresource>
+    <qresource prefix="/sounds">
+        <file>prihod_sound.wav</file>
     </qresource>
 </RCC>
