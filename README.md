@@ -86,7 +86,7 @@ Aplikacija je organizovana u **4 glavna sloja**:
 ### Windows
 ```bash
 # 1. Kloniraj repozitorijum
-git clone https://github.com/isak1707/Budget-Tracking-App
+git clone https://github.com/IsakCamdzic/Budget-Tracking-App
 
 # 2. Otvori u Qt Creator-u
 # 3. Build (Ctrl+B) i Run (Ctrl+R)
