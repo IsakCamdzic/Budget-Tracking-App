@@ -7,7 +7,9 @@ int main(int argc, char *argv[])
 {
     QApplication a(argc, argv);
     a.setWindowIcon(QIcon(":/images/app_icon.png"));
-    dbManager* db = dbManager::getInstance("C:/Projekti/OOPprojekat/src/bazaPodataka.db");
+    QString dbPath = QCoreApplication::applicationDirPath() + "/bazaPodataka.db";
+    qDebug() << "Baza se nalazi na:" << dbPath;
+    dbManager* db = dbManager::getInstance(dbPath);
 
     if(!db->initialize()){
         qCritical() << "Neuspjela inicijalizacija baze!";

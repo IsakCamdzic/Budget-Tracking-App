@@ -64,6 +64,11 @@ bool dbManager::createTables(){
         "tip TEXT NOT NULL DEFAULT 'Rashod'"
         ");";
 
+    if (!query.exec(createCategoryTable)) {
+        qWarning() << "Ne mogu kreirati tabelu kategorija:" << query.lastError().text();
+        return false;
+    }
+
     const QStringList kategorije { "Rezije" , "Hrana" , "Automobil" , "Zabava" , "Obrazovanje" , "Shopping" , "Zdravlje" , "Ljubimac", "Ostalo"};
     for(const QString& kat : kategorije){
         query.prepare("INSERT OR IGNORE INTO kategorija (naziv) VALUES (?)");
@@ -71,17 +76,14 @@ bool dbManager::createTables(){
         query.exec();
     }
 
-    const QStringList prihodKategorije {"Plata", "Freelance", "Prodaja", "Ostalo"};
+    const QStringList prihodKategorije {"Plata", "Freelance", "Prodaja"};
     for(const QString& kat : prihodKategorije){
         query.prepare("INSERT OR IGNORE INTO kategorija (naziv, tip) VALUES (?, 'Prihod')");
         query.addBindValue(kat);
         query.exec();
     }
 
-    if (!query.exec(createCategoryTable)) {
-        qWarning() << "Ne mogu kreirati tabelu kategorija:" << query.lastError().text();
-        return false;
-    }
+
 
     // 2. Tabela transakcija
     QString createTransactionTable =
